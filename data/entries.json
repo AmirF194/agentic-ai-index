@@ -30,6 +30,7 @@
     { "repo": "google/adk-python", "category": "Agent Frameworks & Orchestration" },
     { "repo": "strands-agents/harness-sdk", "category": "Agent Frameworks & Orchestration" },
     { "repo": "ruvnet/ruflo", "category": "Agent Frameworks & Orchestration" },
+    { "repo": "aai-labs/agent-barn", "category": "Agent Frameworks & Orchestration" },
 
     { "repo": "OpenHands/OpenHands", "category": "Coding Agents" },
     { "repo": "aaif-goose/goose", "category": "Coding Agents" },
