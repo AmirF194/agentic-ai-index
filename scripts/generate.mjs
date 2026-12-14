@@ -6,22 +6,31 @@
  * everything that rots: stars, descriptions, language, and dead-link pruning.
  * It rewrites only the block between the AUTOGEN markers in README.md.
  *
+ * It also keeps data/stars.json, a history of star counts (one snapshot per run
+ * date, kept for KEEP_DAYS days). The "Rising this month" section compares
+ * today's counts with the newest snapshot that is at least RISING_DAYS old.
+ *
  * Auth: uses `gh auth token` if available, else $GITHUB_TOKEN, else anonymous
  * (works but rate-limited). No npm dependencies — Node 18+ only.
  *
  *   node scripts/generate.mjs           # write README.md
  *   node scripts/generate.mjs --check   # exit 1 if README would change (CI)
  */
-import { readFileSync, writeFileSync } from 'node:fs';
-import { execSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { ghToken, fetchRepo, pool, fmtStars } from './github.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const README_PATH = join(ROOT, 'README.md');
+const STARS_PATH = join(ROOT, 'data/stars.json');
 const START = '<!-- AUTOGEN:START -->';
 const END = '<!-- AUTOGEN:END -->';
 const CONCURRENCY = 8;
+const RISING_DAYS = 28; // compare with a snapshot at least this many days old
+const RISING_COUNT = 10; // how many projects the Rising section lists
+const KEEP_DAYS = 120; // drop snapshots older than this from data/stars.json
+const RISING_TITLE = 'Rising this month';
 
 const CATEGORY_BLURB = {
   'Agent Frameworks & Orchestration':
@@ -42,70 +51,55 @@ const CATEGORY_BLURB = {
   'Personal AI Assistants': 'General-purpose personal assistants you run yourself.',
 };
 
-function ghToken() {
-  try {
-    return execSync('gh auth token', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
-    return process.env.GITHUB_TOKEN || '';
-  }
-}
-
-async function fetchRepo(slug, token) {
-  const headers = {
-    Accept: 'application/vnd.github+json',
-    'User-Agent': 'agentic-ai-index-generator',
-  };
-  if (token) headers.Authorization = `Bearer ${token}`;
-  let res;
-  try {
-    res = await fetch(`https://api.github.com/repos/${slug}`, { headers });
-  } catch (e) {
-    return { slug, error: `network: ${e.message}` };
-  }
-  if (res.status === 404) return { slug, error: '404 (renamed or deleted)' };
-  if (res.status === 403) return { slug, error: '403 (rate limited)' };
-  if (!res.ok) return { slug, error: `HTTP ${res.status}` };
-  const j = await res.json();
-  return {
-    slug,
-    fullName: j.full_name,
-    url: j.html_url,
-    description: (j.description || '').replace(/\s+/g, ' ').trim(),
-    stars: j.stargazers_count ?? 0,
-    language: j.language || '',
-    archived: !!j.archived,
-  };
-}
-
-async function pool(items, size, fn) {
-  const out = new Array(items.length);
-  let cursor = 0;
-  await Promise.all(
-    Array.from({ length: Math.min(size, items.length) }, async () => {
-      while (cursor < items.length) {
-        const i = cursor++;
-        out[i] = await fn(items[i], i);
-      }
-    })
-  );
-  return out;
-}
-
-function fmtStars(n) {
-  if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
-  if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
-  return String(n);
-}
-
 function anchor(s) {
   // Match GitHub's heading slugger: lowercase, drop punctuation (but not the
   // surrounding spaces), then map each remaining whitespace char to a hyphen
-  // WITHOUT collapsing runs — so "A & B" -> "a--b" (double hyphen), same as
+  // WITHOUT collapsing runs, so "A & B" -> "a--b" (double hyphen), same as
   // the rendered heading. Collapsing here would produce dead TOC links.
   return s.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/\s/g, '-');
 }
 
-function render(categories, results, entries) {
+function daysBetween(from, to) {
+  return Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
+}
+
+function loadHistory() {
+  if (!existsSync(STARS_PATH)) return { snapshots: [] };
+  const h = JSON.parse(readFileSync(STARS_PATH, 'utf8'));
+  h.snapshots = (h.snapshots || []).sort((a, b) => a.date.localeCompare(b.date));
+  return h;
+}
+
+/** Top RISING_COUNT listed repos by stars gained since the baseline snapshot, or null. */
+function computeRising(history, results, entries, today) {
+  const base = [...history.snapshots].reverse().find((s) => daysBetween(s.date, today) >= RISING_DAYS);
+  if (!base) return null;
+  const rows = [];
+  results.forEach((r, i) => {
+    if (r.error || r.archived) return;
+    const before = base.stars[r.fullName.toLowerCase()];
+    if (before == null) return; // not listed (or renamed) at baseline: no fair comparison
+    const gain = r.stars - before;
+    if (gain > 0) rows.push({ r, gain, category: entries[i].category });
+  });
+  rows.sort((a, b) => b.gain - a.gain);
+  return rows.length ? { since: base.date, rows: rows.slice(0, RISING_COUNT) } : null;
+}
+
+function saveHistory(history, results, today) {
+  const stars = {};
+  for (const r of results) if (!r.error) stars[r.fullName.toLowerCase()] = r.stars;
+  const sorted = Object.fromEntries(Object.entries(stars).sort(([a], [b]) => a.localeCompare(b)));
+  const snapshots = history.snapshots.filter((s) => s.date !== today && daysBetween(s.date, today) <= KEEP_DAYS);
+  snapshots.push({ date: today, stars: sorted });
+  const out = {
+    note: 'Star counts written by scripts/generate.mjs, one snapshot per run date. Used for the Rising section. Do not edit by hand.',
+    snapshots,
+  };
+  writeFileSync(STARS_PATH, JSON.stringify(out, null, 2) + '\n');
+}
+
+function render(categories, results, entries, rising) {
   const byCat = new Map(categories.map((c) => [c, []]));
   const dropped = [];
   results.forEach((r, i) => {
@@ -120,6 +114,14 @@ function render(categories, results, entries) {
   const toc = [];
   const body = [];
 
+  if (rising) {
+    toc.push(`- [${RISING_TITLE}](#${anchor(RISING_TITLE)})`);
+    body.push('', `### ${RISING_TITLE}`, '', `_Most stars gained since ${rising.since}, among the projects listed below._`, '');
+    rising.rows.forEach(({ r, gain, category }, i) => {
+      body.push(`${i + 1}. **[${r.fullName}](${r.url})** \`+${fmtStars(gain)}\` · now ⭐ ${fmtStars(r.stars)} · ${category}`);
+    });
+  }
+
   for (const cat of usedCats) {
     const items = byCat.get(cat).sort((a, b) => b.stars - a.stars);
     total += items.length;
@@ -133,7 +135,6 @@ function render(categories, results, entries) {
     }
   }
 
-  const today = new Date().toISOString().slice(0, 10);
   const header = [
     `> **${total} projects** · **${usedCats.length} categories** · ranked by GitHub stars · auto-refreshed **${today}**`,
     '',
@@ -153,15 +154,19 @@ const token = ghToken();
 if (!token) console.warn('⚠  No GitHub token (gh/GITHUB_TOKEN); running anonymous + rate-limited.');
 
 console.log(`Fetching ${entries.length} repos…`);
-const results = await pool(entries, CONCURRENCY, (e) => fetchRepo(e.repo, token));
+const results = await pool(entries, CONCURRENCY, (e) => fetchRepo(e.repo, token, 'agentic-ai-index-generator'));
 
-const rateLimited = results.filter((r) => r.error && r.error.includes('403'));
+const rateLimited = results.filter((r) => r.rateLimited);
 if (rateLimited.length) {
   console.error(`✖ ${rateLimited.length} repos hit rate-limiting; aborting to avoid a partial list.`);
   process.exit(2);
 }
 
-const { block, total, cats, dropped } = render(categories, results, entries);
+const today = new Date().toISOString().slice(0, 10);
+const history = loadHistory();
+const rising = computeRising(history, results, entries, today);
+if (!rising) console.log(`  No Rising section this run: no snapshot in data/stars.json is ${RISING_DAYS}+ days old, or nothing gained stars.`);
+const { block, total, cats, dropped } = render(categories, results, entries, rising);
 
 const readme = readFileSync(README_PATH, 'utf8');
 if (!readme.includes(START) || !readme.includes(END)) {
@@ -183,5 +188,6 @@ if (process.argv.includes('--check')) {
 }
 
 writeFileSync(README_PATH, next);
+saveHistory(history, results, today);
 console.log(`✓ Rendered ${total} entries across ${cats} categories.`);
 if (dropped.length) console.log(`  Pruned ${dropped.length}:\n   - ${dropped.join('\n   - ')}`);

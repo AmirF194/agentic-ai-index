@@ -23,9 +23,11 @@ largest one hasn't been updated since early 2025, with 800+ contributions stuck 
 This one **regenerates itself**: humans decide *what* belongs and *where*; a script keeps every
 star count, description, and dead link current. Curation is durable, metadata is automated.
 
-- 🔄 **Never stale** — a scheduled job re-fetches every repo and reorders by momentum.
-- 🗺️ **A map, not a dump** — organized by what each project *does*, not one flat wall of links.
-- ✅ **No dead links** — archived and renamed/404'd repos are pruned or followed automatically.
+- **Never stale**: a weekly job re-fetches every repo, re-ranks the list by stars, and shows
+  which projects gained the most stars in the last month.
+- **Organized by job**: projects are grouped by what each one *does*, in 13 categories.
+- **No dead links**: archived and deleted repos are hidden automatically, and renamed repos
+  are followed.
 
 <!-- AUTOGEN:START -->
 
@@ -33,6 +35,7 @@ star count, description, and dead link current. Curation is durable, metadata is
 
 **Contents**
 
+- [Rising this month](#rising-this-month)
 - [Agent Frameworks & Orchestration](#agent-frameworks--orchestration) <sub>·&nbsp;17</sub>
 - [Coding Agents](#coding-agents) <sub>·&nbsp;12</sub>
 - [Browser & Computer Use](#browser--computer-use) <sub>·&nbsp;5</sub>
@@ -46,6 +49,21 @@ star count, description, and dead link current. Curation is durable, metadata is
 - [Platforms & Low-Code](#platforms--low-code) <sub>·&nbsp;9</sub>
 - [RAG & Data](#rag--data) <sub>·&nbsp;5</sub>
 - [Personal AI Assistants](#personal-ai-assistants) <sub>·&nbsp;7</sub>
+
+### Rising this month
+
+_Most stars gained since 2026-11-16, among the projects listed below._
+
+1. **[firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)** `+17.8k` · now ⭐ 220.1k · RAG & Data
+2. **[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)** `+7.9k` · now ⭐ 271.7k · Personal AI Assistants
+3. **[JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)** `+5.9k` · now ⭐ 126.6k · Personal AI Assistants
+4. **[thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)** `+5.2k` · now ⭐ 122.8k · Memory & Context
+5. **[n8n-io/n8n](https://github.com/n8n-io/n8n)** `+3.5k` · now ⭐ 214.1k · Platforms & Low-Code
+6. **[ollama/ollama](https://github.com/ollama/ollama)** `+2.9k` · now ⭐ 190.1k · LLM Infrastructure & Gateways
+7. **[ruvnet/ruflo](https://github.com/ruvnet/ruflo)** `+2.4k` · now ⭐ 84.3k · Agent Frameworks & Orchestration
+8. **[browser-use/browser-use](https://github.com/browser-use/browser-use)** `+2.2k` · now ⭐ 123.4k · Browser & Computer Use
+9. **[open-webui/open-webui](https://github.com/open-webui/open-webui)** `+2.2k` · now ⭐ 161k · Platforms & Low-Code
+10. **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** `+1.9k` · now ⭐ 95.5k · Coding Agents
 
 ### Agent Frameworks & Orchestration
 
@@ -74,7 +92,7 @@ _Build and coordinate agents — single-agent loops to multi-agent workflows._
 _Agents that read, write, and ship code — terminals, IDEs, and CI._
 
 - **[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)** `⭐ 294.5k · TypeScript` — DeepSeek Harness: Everything is a Plugin.
-- **[stablyai/orca](https://github.com/stablyai/orca)** `⭐ 180k · TypeScript` — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.
+- **[stablyai/orca](https://github.com/stablyai/orca)** `⭐ 180.1k · TypeScript` — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.
 - **[google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)** `⭐ 110k · TypeScript` — An open-source AI agent that brings the power of Gemini directly into your terminal.
 - **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** `⭐ 95.5k · TypeScript` — 🙌 OpenHands: AI-Driven Development
 - **[cline/cline](https://github.com/cline/cline)** `⭐ 72.2k · TypeScript` — Autonomous coding agent as an SDK, IDE extension, or CLI assistant.

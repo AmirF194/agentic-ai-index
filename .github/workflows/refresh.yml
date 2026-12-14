@@ -11,6 +11,7 @@ on:
     paths: # regenerate immediately when the seed or generator changes
       - 'data/entries.json'
       - 'scripts/generate.mjs'
+      - 'scripts/github.mjs'
 
 permissions:
   contents: write
@@ -29,20 +30,20 @@ jobs:
         with:
           node-version: 24
 
-      - name: Regenerate README from live GitHub data
+      - name: Regenerate README and star history from live GitHub data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/generate.mjs
 
       - name: Commit if changed
         run: |
-          if git diff --quiet -- README.md; then
+          if [ -z "$(git status --porcelain -- README.md data/stars.json)" ]; then
             echo "No changes, list already current."
             exit 0
           fi
           git config user.name  "agentic-ai-index-bot"
           git config user.email "actions@github.com"
-          git add README.md
+          git add README.md data/stars.json
           git commit -m "chore: weekly auto-refresh of project metadata"
           git pull --rebase origin main # a merge may have landed while this job ran
           git push
