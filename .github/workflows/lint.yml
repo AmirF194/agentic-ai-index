@@ -1,13 +1,14 @@
 name: lint
 
-# On every PR: make sure data/entries.json is valid and the checked-in README
-# matches what the generator would produce, so contributors can't drift.
+# On every PR: make sure data/entries.json and data/dismissed.json are valid,
+# that every newly added project meets the star minimum, and that the scripts parse.
 on:
   pull_request:
     paths:
-      - 'data/entries.json'
-      - 'scripts/generate.mjs'
+      - 'data/**'
+      - 'scripts/**'
       - 'README.md'
+      - '.github/**'
   push:
     branches: [main]
 
@@ -19,28 +20,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2 # on a PR, HEAD is a merge commit and HEAD^1 is the base it merges into
 
       - uses: actions/setup-node@v7
         with:
           node-version: 24
 
-      - name: Validate entries.json
+      - name: Check that the scripts parse
+        run: for f in scripts/*.mjs; do node --check "$f"; done
+
+      - name: Validate entries
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
         run: |
-          node -e "
-            const d = require('./data/entries.json');
-            const cats = new Set(d.categories);
-            const seen = new Set();
-            let bad = 0;
-            for (const e of d.entries) {
-              if (!/^[^/\s]+\/[^/\s]+$/.test(e.repo)) { console.error('Bad repo slug:', e.repo); bad++; }
-              if (!cats.has(e.category)) { console.error('Unknown category for', e.repo, '->', e.category); bad++; }
-              const key = e.repo.toLowerCase();
-              if (seen.has(key)) { console.error('Duplicate repo:', e.repo); bad++; }
-              seen.add(key);
-            }
-            console.log(d.entries.length + ' entries checked.');
-            process.exit(bad ? 1 : 0);
-          "
+          if [ "$EVENT" != "pull_request" ]; then
+            node scripts/check-entries.mjs
+            exit
+          fi
+          status=0
+          # Only the refresh workflow writes the star history. A PR that changes it
+          # could fake the Rising section.
+          if git cat-file -e HEAD^1:data/stars.json 2>/dev/null && ! git diff --quiet HEAD^1 HEAD -- data/stars.json; then
+            echo "::error file=data/stars.json::data/stars.json is written by the refresh workflow. Leave it out of your PR: restore it to the version on the main branch of this repo."
+            status=1
+          fi
+          # Compare with the base so only newly added repos get the star check.
+          git show HEAD^1:data/entries.json > "$RUNNER_TEMP/base-entries.json"
+          node scripts/check-entries.mjs --base "$RUNNER_TEMP/base-entries.json" || status=1
+          exit $status
 
       # Note: we deliberately do NOT diff README against a live re-render here.
       # Star counts drift constantly, so that check would flap red on every PR.

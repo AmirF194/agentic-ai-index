@@ -1,7 +1,9 @@
 name: discover
 
 # Auto-widen the seed: search GitHub for popular agentic repos not yet listed,
-# refresh data/candidates.json, and commit it as a triage queue for maintainers.
+# refresh data/candidates.json, commit it as a triage queue, and open a triage
+# issue assigned to the repo owner. The issue also lists listed repos that were
+# archived or deleted.
 on:
   schedule:
     - cron: '31 6 1 * *' # 1st of each month, 06:31 UTC
@@ -9,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: discover
@@ -27,7 +30,7 @@ jobs:
       - name: Discover new candidate repos
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/discover.mjs
+        run: node scripts/discover.mjs --issue-body "$RUNNER_TEMP/triage.md"
 
       - name: Commit candidates if changed
         run: |
@@ -43,3 +46,23 @@ jobs:
           git commit -m "chore: refresh discovery triage queue"
           git pull --rebase origin main # main may have moved while this job ran
           git push
+
+      - name: Open the triage issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/triage.md" ]; then
+            echo "Nothing to triage."
+            exit 0
+          fi
+          gh label create triage --color 0E8A16 --description "Monthly list of projects to add or remove" --force
+          url=$(gh issue create --title "Triage: candidates for $(date -u +%Y-%m-%d)" --label triage --assignee "$OWNER" --body-file "$RUNNER_TEMP/triage.md")
+          new=${url##*/}
+          echo "Opened $url"
+          # Close older triage issues, so only the newest one is open.
+          for n in $(gh issue list --label triage --state open --json number -q '.[].number'); do
+            if [ "$n" != "$new" ]; then
+              gh issue close "$n" --comment "Replaced by #$new."
+            fi
+          done

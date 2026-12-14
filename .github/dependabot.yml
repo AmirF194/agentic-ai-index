@@ -1,0 +1,11 @@
+# Opens a PR when a GitHub Action used in .github/workflows has a new version.
+# This repo has no npm dependencies, so Actions are the only thing to watch.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

@@ -1,0 +1,4 @@
+{
+  "note": "Repos the maintainers decided not to list. scripts/discover.mjs skips them, so they stop showing up in the monthly triage issue. Add one owner/name per line with a short reason in the PR.",
+  "repos": []
+}
