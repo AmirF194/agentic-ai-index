@@ -23,11 +23,11 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Regenerate README from live GitHub data
         env:
@@ -37,11 +37,12 @@ jobs:
       - name: Commit if changed
         run: |
           if git diff --quiet -- README.md; then
-            echo "No changes — list already current."
+            echo "No changes, list already current."
             exit 0
           fi
           git config user.name  "agentic-ai-index-bot"
           git config user.email "actions@github.com"
           git add README.md
           git commit -m "chore: weekly auto-refresh of project metadata"
+          git pull --rebase origin main # a merge may have landed while this job ran
           git push

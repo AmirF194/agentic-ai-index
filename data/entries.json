@@ -17,7 +17,6 @@
   ],
   "entries": [
     { "repo": "crewAIInc/crewAI", "category": "Agent Frameworks & Orchestration" },
-    { "repo": "microsoft/autogen", "category": "Agent Frameworks & Orchestration" },
     { "repo": "FoundationAgents/MetaGPT", "category": "Agent Frameworks & Orchestration" },
     { "repo": "langchain-ai/langgraph", "category": "Agent Frameworks & Orchestration" },
     { "repo": "pydantic/pydantic-ai", "category": "Agent Frameworks & Orchestration" },
@@ -31,6 +30,9 @@
     { "repo": "strands-agents/harness-sdk", "category": "Agent Frameworks & Orchestration" },
     { "repo": "ruvnet/ruflo", "category": "Agent Frameworks & Orchestration" },
     { "repo": "aai-labs/agent-barn", "category": "Agent Frameworks & Orchestration" },
+    { "repo": "ag2ai/ag2", "category": "Agent Frameworks & Orchestration" },
+    { "repo": "CopilotKit/CopilotKit", "category": "Agent Frameworks & Orchestration" },
+    { "repo": "elizaOS/eliza", "category": "Agent Frameworks & Orchestration" },
 
     { "repo": "OpenHands/OpenHands", "category": "Coding Agents" },
     { "repo": "aaif-goose/goose", "category": "Coding Agents" },
@@ -40,19 +42,27 @@
     { "repo": "cline/cline", "category": "Coding Agents" },
     { "repo": "continuedev/continue", "category": "Coding Agents" },
     { "repo": "oraios/serena", "category": "Coding Agents" },
+    { "repo": "google-gemini/gemini-cli", "category": "Coding Agents" },
+    { "repo": "deepseek-ai/deepseek-harness", "category": "Coding Agents" },
+    { "repo": "QwenLM/qwen-code", "category": "Coding Agents" },
+    { "repo": "stablyai/orca", "category": "Coding Agents" },
 
     { "repo": "browser-use/browser-use", "category": "Browser & Computer Use" },
     { "repo": "microsoft/playwright-mcp", "category": "Browser & Computer Use" },
     { "repo": "e2b-dev/E2B", "category": "Browser & Computer Use" },
+    { "repo": "trycua/cua", "category": "Browser & Computer Use" },
+    { "repo": "opensandbox-group/OpenSandbox", "category": "Browser & Computer Use" },
 
     { "repo": "mem0ai/mem0", "category": "Memory & Context" },
     { "repo": "letta-ai/letta", "category": "Memory & Context" },
     { "repo": "topoteretes/cognee", "category": "Memory & Context" },
     { "repo": "thedotmack/claude-mem", "category": "Memory & Context" },
+    { "repo": "TencentCloud/TencentDB-Agent-Memory", "category": "Memory & Context" },
 
     { "repo": "modelcontextprotocol/servers", "category": "Tool Use & MCP" },
     { "repo": "aipotheosis-labs/aci", "category": "Tool Use & MCP" },
     { "repo": "upstash/context7", "category": "Tool Use & MCP" },
+    { "repo": "IBM/mcp-context-forge", "category": "Tool Use & MCP" },
 
     { "repo": "BerriAI/litellm", "category": "LLM Infrastructure & Gateways" },
     { "repo": "run-llama/llama_index", "category": "LLM Infrastructure & Gateways" },
@@ -68,9 +78,9 @@
     { "repo": "confident-ai/deepeval", "category": "Observability & Evaluation" },
     { "repo": "traceloop/openllmetry", "category": "Observability & Evaluation" },
 
-    { "repo": "protectai/llm-guard", "category": "Security & Guardrails" },
     { "repo": "NVIDIA-NeMo/Guardrails", "category": "Security & Guardrails" },
     { "repo": "guardrails-ai/guardrails", "category": "Security & Guardrails" },
+    { "repo": "microsoft/agent-governance-toolkit", "category": "Security & Guardrails" },
 
     { "repo": "pipecat-ai/pipecat", "category": "Voice & Multimodal Agents" },
     { "repo": "livekit/agents", "category": "Voice & Multimodal Agents" },
@@ -78,22 +88,30 @@
 
     { "repo": "assafelovic/gpt-researcher", "category": "Research Agents" },
     { "repo": "bytedance/deer-flow", "category": "Research Agents" },
+    { "repo": "MiroMindAI/MiroThinker", "category": "Research Agents" },
 
     { "repo": "langgenius/dify", "category": "Platforms & Low-Code" },
     { "repo": "n8n-io/n8n", "category": "Platforms & Low-Code" },
-    { "repo": "FlowiseAI/Flowise", "category": "Platforms & Low-Code" },
     { "repo": "lobehub/lobehub", "category": "Platforms & Low-Code" },
     { "repo": "open-webui/open-webui", "category": "Platforms & Low-Code" },
     { "repo": "Mintplex-Labs/anything-llm", "category": "Platforms & Low-Code" },
     { "repo": "Ontheia/ontheia", "category": "Platforms & Low-Code" },
+    { "repo": "paperclipai/paperclip", "category": "Platforms & Low-Code" },
+    { "repo": "LibreChat-AI/LibreChat", "category": "Platforms & Low-Code" },
+    { "repo": "activepieces/activepieces", "category": "Platforms & Low-Code" },
 
     { "repo": "infiniflow/ragflow", "category": "RAG & Data" },
     { "repo": "unclecode/crawl4ai", "category": "RAG & Data" },
     { "repo": "firecrawl/firecrawl", "category": "RAG & Data" },
+    { "repo": "Tencent/WeKnora", "category": "RAG & Data" },
+    { "repo": "deepset-ai/haystack", "category": "RAG & Data" },
 
     { "repo": "openclaw/openclaw", "category": "Personal AI Assistants" },
     { "repo": "Orkas-AI/Orkas", "category": "Personal AI Assistants" },
     { "repo": "NousResearch/hermes-agent", "category": "Personal AI Assistants" },
-    { "repo": "JuliusBrussee/caveman", "category": "Personal AI Assistants" }
+    { "repo": "JuliusBrussee/caveman", "category": "Personal AI Assistants" },
+    { "repo": "CherryHQ/cherry-studio", "category": "Personal AI Assistants" },
+    { "repo": "HKUDS/nanobot", "category": "Personal AI Assistants" },
+    { "repo": "zeroclaw-labs/zeroclaw", "category": "Personal AI Assistants" }
   ]
 }
