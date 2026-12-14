@@ -61,8 +61,8 @@ _Most stars gained since 2026-11-16. Projects added after that date are not incl
 5. **[n8n-io/n8n](https://github.com/n8n-io/n8n)** `+3.5k` · now ⭐ 214.1k · Platforms & Low-Code
 6. **[ollama/ollama](https://github.com/ollama/ollama)** `+2.9k` · now ⭐ 190.1k · LLM Infrastructure & Gateways
 7. **[ruvnet/ruflo](https://github.com/ruvnet/ruflo)** `+2.4k` · now ⭐ 84.3k · Agent Frameworks & Orchestration
-8. **[browser-use/browser-use](https://github.com/browser-use/browser-use)** `+2.2k` · now ⭐ 123.4k · Browser & Computer Use
-9. **[open-webui/open-webui](https://github.com/open-webui/open-webui)** `+2.2k` · now ⭐ 161k · Platforms & Low-Code
+8. **[open-webui/open-webui](https://github.com/open-webui/open-webui)** `+2.2k` · now ⭐ 161k · Platforms & Low-Code
+9. **[browser-use/browser-use](https://github.com/browser-use/browser-use)** `+2.2k` · now ⭐ 123.4k · Browser & Computer Use
 10. **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** `+1.9k` · now ⭐ 95.5k · Coding Agents
 
 ### Agent Frameworks & Orchestration
@@ -91,7 +91,7 @@ _Build and coordinate agents — single-agent loops to multi-agent workflows._
 
 _Agents that read, write, and ship code — terminals, IDEs, and CI._
 
-- **[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)** `⭐ 294.5k · TypeScript` — DeepSeek Harness: Everything is a Plugin.
+- **[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)** `⭐ 294.6k · TypeScript` — DeepSeek Harness: Everything is a Plugin.
 - **[stablyai/orca](https://github.com/stablyai/orca)** `⭐ 180.2k · TypeScript` — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.
 - **[google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)** `⭐ 110k · TypeScript` — An open-source AI agent that brings the power of Gemini directly into your terminal.
 - **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** `⭐ 95.5k · TypeScript` — 🙌 OpenHands: AI-Driven Development
