@@ -18,11 +18,11 @@ jobs:
   discover:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Discover new candidate repos
         env:
@@ -31,7 +31,9 @@ jobs:
 
       - name: Commit candidates if changed
         run: |
-          if git diff --quiet -- data/candidates.json; then
+          # Use git status, not git diff: git diff ignores untracked files, so it
+          # reported "no change" every run while candidates.json was not yet tracked.
+          if [ -z "$(git status --porcelain -- data/candidates.json)" ]; then
             echo "No change to the triage queue."
             exit 0
           fi
@@ -39,4 +41,5 @@ jobs:
           git config user.email "actions@github.com"
           git add data/candidates.json
           git commit -m "chore: refresh discovery triage queue"
+          git pull --rebase origin main # main may have moved while this job ran
           git push
