@@ -29,11 +29,11 @@ star count, description, and dead link current. Curation is durable, metadata is
 
 <!-- AUTOGEN:START -->
 
-> **62 projects** · **13 categories** · ranked by GitHub stars · auto-refreshed **2026-12-14**
+> **63 projects** · **13 categories** · ranked by GitHub stars · auto-refreshed **2026-12-14**
 
 **Contents**
 
-- [Agent Frameworks & Orchestration](#agent-frameworks--orchestration) <sub>·&nbsp;13</sub>
+- [Agent Frameworks & Orchestration](#agent-frameworks--orchestration) <sub>·&nbsp;14</sub>
 - [Coding Agents](#coding-agents) <sub>·&nbsp;8</sub>
 - [Browser & Computer Use](#browser--computer-use) <sub>·&nbsp;3</sub>
 - [Memory & Context](#memory--context) <sub>·&nbsp;4</sub>
@@ -64,6 +64,7 @@ _Build and coordinate agents — single-agent loops to multi-agent workflows._
 - **[camel-ai/camel](https://github.com/camel-ai/camel)** `⭐ 18.1k · Python` — 🐫 CAMEL: The first and the best multi-agent framework. Finding the Scaling Law of Agents. https://www.camel-ai.org
 - **[strands-agents/harness-sdk](https://github.com/strands-agents/harness-sdk)** `⭐ 9.5k · TypeScript` — Build an agent harness and control it end-to-end. Open-source SDK for production AI agents in Python & TypeScript - any model, any cloud.
 - **[kyegomez/swarms](https://github.com/kyegomez/swarms)** `⭐ 7.4k · Python` — The Enterprise-Grade Multi-Agent Orchestration Framework. Website: https://swarms.ai
+- **[aai-labs/agent-barn](https://github.com/aai-labs/agent-barn)** `⭐ 120 · Python` — Open-source control plane for AI agents on your own Kubernetes infrastructure, with per-agent costs, access controls, and audit logs.
 
 ### Coding Agents
 
