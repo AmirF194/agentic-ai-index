@@ -1,155 +1,163 @@
 {
   "generatedAt": "2026-12-14",
   "minStars": 3000,
-  "note": "Triage queue: repos discovered automatically, NOT yet vetted or categorized. Promote good ones into entries.json with a category; delete the rest.",
+  "note": "Triage queue: repos discovered automatically, NOT yet vetted or categorized. Promote good ones into entries.json with a category; add the rest to dismissed.json. Entries with likelyNoise matched the noise filter in scripts/discover.mjs.",
   "count": 189,
   "candidates": [
     {
       "repo": "affaan-m/ECC",
-      "stars": 322482,
+      "stars": 322493,
       "language": "JavaScript",
       "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "DietrichGebert/ponytail",
-      "stars": 212095,
+      "stars": 212158,
       "language": "JavaScript",
       "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "Graphify-Labs/graphify",
-      "stars": 160635,
+      "stars": 160649,
       "language": "Python",
       "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "garrytan/gstack",
-      "stars": 143901,
+      "stars": 143905,
       "language": "TypeScript",
       "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "Leonxlnx/taste-skill",
-      "stars": 128993,
+      "stars": 129002,
       "language": "JavaScript",
       "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "Panniantong/Agent-Reach",
-      "stars": 120088,
+      "stars": 120091,
       "language": "Python",
       "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
       "matched": "topic:ai-agent"
     },
     {
       "repo": "tt-a1i/archify",
-      "stars": 109710,
+      "stars": 109731,
       "language": "JavaScript",
       "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "heygen-com/hyperframes",
-      "stars": 102106,
+      "stars": 102139,
       "language": "TypeScript",
       "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "Ebony-Vinyl/dsh-our-free-model",
-      "stars": 98007,
+      "stars": 98011,
       "language": "JavaScript",
       "description": "在 dsh 里装上这个插件即可，无需登录、注册或填 API Key，就能使用包括 DeepSeek V4.1 Flash、Kimi K3 在内的前沿模型——完全免费，不限量。 All you do is install this plugin in dsh: no login, no sign-up, no API key — the frontier models are just there, DeepSeek V4.1 Flash and Kimi K3 among them. Completely free, with no usage cap.",
-      "matched": "topic:ai-agents"
+      "matched": "topic:ai-agents",
+      "likelyNoise": "description says \"免费\""
     },
     {
       "repo": "cheaper-inference/OmniRoute",
-      "stars": 93933,
+      "stars": 93941,
       "language": "TypeScript",
       "description": "~11.8B free tokens a month. 423 providers, 66 with free access. 284 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "career-ops-hq/career-ops",
-      "stars": 88299,
+      "stars": 88303,
       "language": "JavaScript",
       "description": "Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an ATS-friendly resume and cover letter, get interview prep and an application tracker. It helps you fill in each application; you press Submit. Runs locally in Codex, OpenCode and other AI CLIs, or as a Claude Code plugin.",
       "matched": "topic:ai-agent"
     },
     {
       "repo": "hugohe3/ppt-master",
-      "stars": 84408,
+      "stars": 84425,
       "language": "Python",
       "description": "AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He",
       "matched": "topic:ai-agent"
     },
     {
       "repo": "rohitg00/ai-engineering-from-scratch",
-      "stars": 83188,
+      "stars": 83191,
       "language": "Python",
       "description": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
-      "matched": "topic:ai-agents"
+      "matched": "topic:ai-agents",
+      "likelyNoise": "topic \"course\""
     },
     {
       "repo": "microsoft/ai-agents-for-beginners",
-      "stars": 83113,
+      "stars": 83115,
       "language": "Jupyter Notebook",
       "description": "18 Lessons to Get Started Building AI Agents",
-      "matched": "topic:ai-agents"
+      "matched": "topic:ai-agents",
+      "likelyNoise": "description says \"Lessons\""
     },
     {
       "repo": "shareAI-lab/learn-claude-code",
-      "stars": 81643,
+      "stars": 81642,
       "language": "Python",
       "description": "Bash is all you need - A nano claude code–like 「agent harness」, built from 0 to 1",
-      "matched": "topic:ai-agent"
+      "matched": "topic:ai-agent",
+      "likelyNoise": "topic \"tutorial\""
     },
     {
       "repo": "ComposioHQ/awesome-claude-skills",
-      "stars": 81595,
+      "stars": 81598,
       "language": "Python",
       "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
-      "matched": "topic:ai-agents"
+      "matched": "topic:ai-agents",
+      "likelyNoise": "description says \"curated list\""
     },
     {
       "repo": "dair-ai/Prompt-Engineering-Guide",
-      "stars": 80771,
+      "stars": 80772,
       "language": "MDX",
       "description": "🐙 Guides, papers, lessons, notebooks and resources for prompt engineering, context engineering, RAG, and AI Agents.",
-      "matched": "topic:ai-agents"
+      "matched": "topic:ai-agents",
+      "likelyNoise": "description says \"Guides\""
     },
     {
       "repo": "ZhuLinsen/daily_stock_analysis",
-      "stars": 77295,
+      "stars": 77299,
       "language": "Python",
       "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
       "matched": "topic:ai-agent"
     },
     {
       "repo": "ai-job-search-dev/ai-job-search",
-      "stars": 75866,
+      "stars": 75872,
       "language": "Python",
       "description": "The job search that runs on your machine. AI job application framework built on Claude Code: evaluate postings, tailor CVs, write cover letters, prep interviews. Fork it and own it.",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "thedaviddias/Front-End-Checklist",
-      "stars": 75004,
+      "stars": 75005,
       "language": "MDX",
       "description": "🗂 The essential checklist for modern web development, for humans and AI agents",
-      "matched": "topic:ai-agents"
+      "matched": "topic:ai-agents",
+      "likelyNoise": "topic \"lists\""
     },
     {
       "repo": "asgeirtj/system_prompts_leaks",
-      "stars": 74615,
+      "stars": 74616,
       "language": "Python",
       "description": "Leaked system prompts of ChatGPT, Claude, Gemini and more. The hidden system prompt of every popular chatbot, in full, every version since May 2025. Also Anthropic Claude Code, OpenAI Codex, Google Antigravity, xAI Grok, Meta Muse, Moonshot Kimi, Alibaba Qwen, Z.ai GLM ZCode, MiniMax, Cursor, Perplexity, DeepSeek and 30+ others. Updated daily.",
-      "matched": "topic:ai-agents"
+      "matched": "topic:ai-agents",
+      "likelyNoise": "topic \"system-prompts\""
     },
     {
       "repo": "code-yeongyu/oh-my-openagent",
@@ -160,42 +168,43 @@
     },
     {
       "repo": "shanraisshan/claude-code-best-practice",
-      "stars": 69860,
+      "stars": 69861,
       "language": "HTML",
       "description": "from vibe coding to agentic engineering - practice makes claude perfect",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "HKUDS/DeepTutor",
-      "stars": 67257,
+      "stars": 67273,
       "language": "Python",
       "description": "DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "coreyhaines31/marketingskills",
-      "stars": 66156,
+      "stars": 66164,
       "language": "JavaScript",
       "description": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "bojieli/ai-agent-book",
-      "stars": 61459,
+      "stars": 61464,
       "language": "Python",
       "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
-      "matched": "topic:multi-agent"
+      "matched": "topic:multi-agent",
+      "likelyNoise": "topic \"book\""
     },
     {
       "repo": "herdrdev/herdr",
-      "stars": 55380,
+      "stars": 55388,
       "language": "Rust",
       "description": "the runtime your coding agents live on",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "ccch1mneyyy/dsh-Go",
-      "stars": 51990,
+      "stars": 52073,
       "language": "Dart",
       "description": "dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。",
       "matched": "topic:ai-agent"
@@ -209,42 +218,43 @@
     },
     {
       "repo": "yetone/magpie",
-      "stars": 48446,
+      "stars": 48461,
       "language": "Go",
       "description": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "zhayujie/CowAgent",
-      "stars": 48331,
+      "stars": 48332,
       "language": "Python",
       "description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "siyuan-note/siyuan",
-      "stars": 47681,
+      "stars": 47683,
       "language": "TypeScript",
       "description": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
       "matched": "topic:ai-agent"
     },
     {
       "repo": "chatanywhere/GPT_API_free",
-      "stars": 47586,
+      "stars": 47591,
       "language": "",
       "description": "免费大模型API，支持免费调用GPT、DeepSeek等主流模型，免费额度10000点，每日刷新！另付费价格最低官方1-2折！",
-      "matched": "topic:llm-agents"
+      "matched": "topic:llm-agents",
+      "likelyNoise": "description says \"免费\""
     },
     {
       "repo": "gitroomhq/postiz-app",
-      "stars": 43728,
+      "stars": 43729,
       "language": "TypeScript",
       "description": "📨 The ultimate agentic social media scheduling tool 🤖",
       "matched": "topic:ai-agents"
     },
     {
       "repo": "wshobson/agents",
-      "stars": 43556,
+      "stars": 43558,
       "language": "Python",
       "description": "Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in Markdown and adapted to each tool by generators with validation and evals.",
       "matched": "topic:ai-agents"
@@ -265,28 +275,28 @@
     },
     {
       "repo": "codewhale-hq/Codewhale",
-      "stars": 41254,
+      "stars": 41253,
       "language": "Rust",
       "description": "Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.",
       "matched": "topic:multi-agent"
     },
     {
       "repo": "can1357/oh-my-pi",
-      "stars": 41098,
+      "stars": 41099,
       "language": "TypeScript",
       "description": "⌥ Coding agent with the IDE wired in. Built by Stencil Labs.",
       "matched": "topic:ai-agent"
     },
     {
       "repo": "pingcap/tidb",
-      "stars": 40832,
+      "stars": 40831,
       "language": "Go",
       "description": "TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.",
       "matched": "topic:agentic"
     },
     {
       "repo": "BaaRai/ARTEX",
-      "stars": 40424,
+      "stars": 40466,
       "language": "Go",
       "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
       "matched": "topic:autonomous-agents"
@@ -300,28 +310,28 @@
     },
     {
       "repo": "HKUDS/Vibe-Trading",
-      "stars": 40047,
+      "stars": 40046,
       "language": "Python",
       "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
       "matched": "topic:multi-agent"
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38766,
+      "stars": 38765,
       "language": "Python",
       "description": "Your Personal AI Assistant; easy to install, deploy on your own machine or on the cloud; supports multiple chat apps with easily extensible capabilities.",
       "matched": "topic:ai-agent"
     },
     {
       "repo": "vxcontrol/pentagi",
-      "stars": 36161,
+      "stars": 36165,
       "language": "Go",
       "description": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks",
       "matched": "topic:autonomous-agents"
     },
     {
       "repo": "iOfficeAI/AionUi",
-      "stars": 34840,
+      "stars": 34841,
       "language": "TypeScript",
       "description": "Open-source 24/7 Cowork app for OpenClaw, Hermes, Claude Code, Codex, OpenCode and 20+ more CLI Agent | Customize your assistants | Team them up｜Star if you like it!",
       "matched": "topic:ai-agent"
@@ -335,7 +345,7 @@
     },
     {
       "repo": "jackwener/OpenCLI",
-      "stars": 33338,
+      "stars": 33346,
       "language": "JavaScript",
       "description": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
       "matched": "topic:ai-agent"
@@ -363,21 +373,22 @@
     },
     {
       "repo": "e2b-dev/awesome-ai-agents",
-      "stars": 31320,
+      "stars": 31321,
       "language": "",
       "description": "A list of AI autonomous agents",
-      "matched": "topic:autonomous-agents"
+      "matched": "topic:autonomous-agents",
+      "likelyNoise": "topic \"awesome\""
     },
     {
       "repo": "op7418/guizang-ppt-skill",
-      "stars": 31287,
+      "stars": 31290,
       "language": "HTML",
       "description": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social covers, and a WebGL/low-power presentation runtime.",
       "matched": "topic:ai-agent"
     },
     {
       "repo": "OthmanAdi/planning-with-files",
-      "stars": 28550,
+      "stars": 28552,
       "language": "Shell",
       "description": "Planning with Files (PWF) is a Markdown planning skill for AI coding agents. Resume work after a context reset, keep parallel tasks separate and record what was tested. Works with Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Hermes Agent and Pi.",
       "matched": "topic:autonomous-agents"
@@ -391,28 +402,29 @@
     },
     {
       "repo": "citrolabs/ego-lite",
-      "stars": 27724,
+      "stars": 27735,
       "language": "JavaScript",
       "description": "The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.",
       "matched": "topic:ai-agent"
     },
     {
       "repo": "walkinglabs/learn-harness-engineering",
-      "stars": 27165,
+      "stars": 27166,
       "language": "TypeScript",
       "description": "Harness engineering beginner tutorial, from 0 to 1",
-      "matched": "topic:agentic"
+      "matched": "topic:agentic",
+      "likelyNoise": "description says \"tutorial\""
     },
     {
       "repo": "titanwings/distilly",
-      "stars": 27146,
+      "stars": 27147,
       "language": "Python",
       "description": "Distilly — Distill how they think into reusable Skills for any Agent or Bot. Formerly Colleague Skill（原同事 Skill）.",
       "matched": "topic:llm-agent"
     },
     {
       "repo": "google/elephant-goldfish-model",
-      "stars": 27052,
+      "stars": 27054,
       "language": "Python",
       "description": "Open-source plugin for designing and reviewing software with agents",
       "matched": "topic:multi-agent"
@@ -429,39 +441,41 @@
       "stars": 25265,
       "language": "Jupyter Notebook",
       "description": "50+ tutorials and implementations for Generative AI Agent techniques, from basic conversational bots to complex multi-agent systems.",
-      "matched": "topic:multi-agent"
+      "matched": "topic:multi-agent",
+      "likelyNoise": "topic \"tutorials\""
     },
     {
       "repo": "different-ai/openwork",
-      "stars": 24768,
+      "stars": 24770,
       "language": "TypeScript",
       "description": "The open-source alternative to Claude Cowork (powered by opencode)",
       "matched": "topic:ai-agent"
     },
     {
       "repo": "zhouxiaoka/autoclip",
-      "stars": 24080,
+      "stars": 24085,
       "language": "Python",
       "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
       "matched": "topic:ai-agent"
     },
     {
       "repo": "liyupi/ai-guide",
-      "stars": 22884,
+      "stars": 22886,
       "language": "JavaScript",
       "description": "程序员鱼皮的 AI 资源大全 + Vibe Coding 零基础教程，分享 OpenClaw 保姆级教程、大模型玩法（DeepSeek / GPT / Gemini / Claude / GLM）、最新 AI 资讯、Prompt 提示词大全、AI 知识百科（Agent Skills / RAG / MCP / A2A）、AI 编程教程（Harness Engineering）、AI 工具用法（Cursor / Claude Code / TRAE / Codex / Copilot）、AI 开发框架教程（Spring AI / LangChain）、AI 产品变现指南，帮你快速掌握 AI 技术，走在时代前沿。本项目为开源文档 aiguide，已升级为鱼皮 AI 导航网站",
-      "matched": "topic:ai-agent"
+      "matched": "topic:ai-agent",
+      "likelyNoise": "description says \"教程\""
     },
     {
       "repo": "jnMetaCode/agency-agents-zh",
-      "stars": 22687,
+      "stars": 22690,
       "language": "Shell",
       "description": "🎭 277 个即插即用的 AI 专家角色 — 支持 Claude Code/Cursor/Copilot 等 20 种工具，覆盖工程/设计/营销/金融等 20 个部门。含 64 个中国市场原创智能体（小红书/抖音/微信/飞书/钉钉/Qt 上位机/机械设计）。搭配编排器 agency-orchestrator，一句话即可让多位专家按 DAG 自动协作。",
       "matched": "topic:multi-agent"
     },
     {
       "repo": "1jehuang/jcode",
-      "stars": 22577,
+      "stars": 22580,
       "language": "Rust",
       "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
       "matched": "topic:ai-agent"
@@ -478,7 +492,8 @@
       "stars": 22072,
       "language": "Jupyter Notebook",
       "description": "End-to-end, code-first tutorials for building production-grade GenAI agents. From prototype to enterprise deployment.",
-      "matched": "topic:agent-framework"
+      "matched": "topic:agent-framework",
+      "likelyNoise": "topic \"tutorials\""
     },
     {
       "repo": "kortix-ai/CompanyOS",
@@ -524,14 +539,14 @@
     },
     {
       "repo": "TransformerOptimus/SuperAGI",
-      "stars": 17765,
+      "stars": 17766,
       "language": "Python",
       "description": "<⚡️> SuperAGI - A dev-first open source autonomous AI agent framework. Enabling developers to build, manage & run useful autonomous agents quickly and reliably.",
       "matched": "topic:autonomous-agents"
     },
     {
       "repo": "xbtlin/ai-berkshire",
-      "stars": 17448,
+      "stars": 17449,
       "language": "HTML",
       "description": "AI 时代的伯克希尔：支持 Claude Code / Codex / WorkBuddy 的价值投资研究框架。巴菲特·芒格·段永平·李录四大师方法论 + 多Agent并行研究。 | AI-era Berkshire: a value investing research framework for Claude Code / Codex / WorkBuddy. 4 masters' methodologies + multi-agent adversarial analysis.",
       "matched": "topic:ai-agent"
@@ -566,7 +581,7 @@
     },
     {
       "repo": "eigent-ai/eigent",
-      "stars": 16009,
+      "stars": 16010,
       "language": "TypeScript",
       "description": "Eigent Desktop: The Open-Source and Free Alternative to Claude Cowork",
       "matched": "topic:agent-framework"
@@ -580,7 +595,7 @@
     },
     {
       "repo": "OrchestratorInc/agent-orchestrator",
-      "stars": 15819,
+      "stars": 15820,
       "language": "TypeScript",
       "description": "Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, Windows, Linux) + iPhone & Android apps. Supports Claude Code, Codex & 35+ coding agents.",
       "matched": "topic:multi-agent"
@@ -594,14 +609,14 @@
     },
     {
       "repo": "aiming-lab/AutoResearchClaw",
-      "stars": 15078,
+      "stars": 15079,
       "language": "Python",
       "description": "Fully autonomous & self-evolving research from idea to paper. Chat an Idea. Get a Paper. 🦞",
       "matched": "topic:llm-agents"
     },
     {
       "repo": "genspark-ai/genoffice",
-      "stars": 14759,
+      "stars": 14764,
       "language": "TypeScript",
       "description": "Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent, plus a `genoffice` CLI and agent skill so Claude Code, Codex and Cursor can create and edit real .docx/.xlsx/.pptx files locally. Bring your own key. macOS, Windows & Linux.",
       "matched": "topic:ai-agent"
@@ -615,14 +630,14 @@
     },
     {
       "repo": "lsdefine/GenericAgent",
-      "stars": 14565,
+      "stars": 14566,
       "language": "Python",
       "description": "Self-evolving agent: grows skill tree from 3.3K-line seed, achieving full system control with 6x less token consumption",
       "matched": "topic:llm-agent"
     },
     {
       "repo": "OpenByteInc/QuantDinger",
-      "stars": 14368,
+      "stars": 14369,
       "language": "Python",
       "description": "The most complete open-source, self-hosted Agentic Trading OS—AI research, Python strategies, factor discovery, backtesting, optimization, paper/live multi-asset execution, risk controls, monitoring, MCP, and multi-tenant SaaS in one auditable stack.",
       "matched": "topic:multi-agent"
@@ -636,7 +651,7 @@
     },
     {
       "repo": "TencentCloud/Octop",
-      "stars": 13471,
+      "stars": 13474,
       "language": "Python",
       "description": "A smarter, self-hosted AI assistant — multi-user, multi-agent.",
       "matched": "topic:ai-agent"
@@ -646,11 +661,12 @@
       "stars": 12797,
       "language": "Python",
       "description": "Pocket Flow: Codebase to Tutorial",
-      "matched": "topic:llm-agent"
+      "matched": "topic:llm-agent",
+      "likelyNoise": "description says \"Tutorial\""
     },
     {
       "repo": "EKKOLearnAI/ekko-studio",
-      "stars": 11988,
+      "stars": 11989,
       "language": "TypeScript",
       "description": "Ekko Studio is a local-first AI workspace for multi-agent chat, coding, and visual workflows, available on desktop and the web.",
       "matched": "topic:multi-agent"
@@ -664,7 +680,7 @@
     },
     {
       "repo": "elie222/rakazo",
-      "stars": 11807,
+      "stars": 11809,
       "language": "TypeScript",
       "description": "Open-source Grok Bot alternative. Choose your own model and sandbox.",
       "matched": "topic:autonomous-agents"
@@ -677,18 +693,18 @@
       "matched": "topic:multi-agent"
     },
     {
+      "repo": "microsoft/FreeHand",
+      "stars": 11408,
+      "language": "Python",
+      "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
+      "matched": "topic:llm-agents"
+    },
+    {
       "repo": "The-Pocket/PocketFlow",
       "stars": 11406,
       "language": "Python",
       "description": "Pocket Flow: 100-line LLM framework. Let Agents build Agents!",
       "matched": "topic:llm-agent"
-    },
-    {
-      "repo": "microsoft/FreeHand",
-      "stars": 11391,
-      "language": "Python",
-      "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
-      "matched": "topic:llm-agents"
     },
     {
       "repo": "spinabot/brigade",
@@ -720,10 +736,11 @@
     },
     {
       "repo": "alirezadir/AIMLInterviews",
-      "stars": 10741,
+      "stars": 10744,
       "language": "Jupyter Notebook",
       "description": "A Comprehensive Guide for Generative AI, Agentic AI, Multimodal AI, Physical AI Interviews. Proven Formula for multiple FAANG offers and more",
-      "matched": "topic:agentic"
+      "matched": "topic:agentic",
+      "likelyNoise": "topic \"interview\""
     },
     {
       "repo": "HarnessMD/munder-difflin",
@@ -734,7 +751,7 @@
     },
     {
       "repo": "mdiri-ai/SoduWork",
-      "stars": 10529,
+      "stars": 10535,
       "language": "JavaScript",
       "description": "The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.",
       "matched": "topic:multi-agent"
@@ -744,34 +761,35 @@
       "stars": 10437,
       "language": "HTML",
       "description": "45+ tips for getting the most out of Claude Code, from basics to advanced - includes a custom status line script and Claude Code running itself in a container. Also includes the dx plugin: skills for everyday dev workflows.",
-      "matched": "topic:agentic"
+      "matched": "topic:agentic",
+      "likelyNoise": "description says \"tips\""
     },
     {
       "repo": "Fei-Craft/DS-Bot",
-      "stars": 10412,
+      "stars": 10415,
       "language": "JavaScript",
       "description": "A team of long-lived bots for DeepSeek Harness, with main bots, bot-to-bot messages and group chats.",
       "matched": "topic:multi-agent"
     },
     {
       "repo": "MervinPraison/PraisonAI",
-      "stars": 10316,
+      "stars": 10328,
       "language": "Python",
       "description": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
       "matched": "topic:multi-agent"
+    },
+    {
+      "repo": "beenuar/AiSOC",
+      "stars": 9965,
+      "language": "Python",
+      "description": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for Claude, Cursor and Continue.",
+      "matched": "topic:llm-agents"
     },
     {
       "repo": "tigerless-labs/autoharness",
       "stars": 9963,
       "language": "Python",
       "description": "Building the self-learning layer next-gen agents will ship with, learning skills from real work.",
-      "matched": "topic:llm-agents"
-    },
-    {
-      "repo": "beenuar/AiSOC",
-      "stars": 9962,
-      "language": "Python",
-      "description": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for Claude, Cursor and Continue.",
       "matched": "topic:llm-agents"
     },
     {
@@ -786,7 +804,8 @@
       "stars": 9251,
       "language": "Python",
       "description": "A trilingual (繁中 / English / 简中) learning roadmap for agentic AI: from LLM basics to multi-agent systems, with 240+ curated resources and hands-on examples. 中文 AI agent 學習地圖。",
-      "matched": "topic:llm-agents"
+      "matched": "topic:llm-agents",
+      "likelyNoise": "topic \"awesome-list\""
     },
     {
       "repo": "mvschwarz/openrig",
@@ -832,7 +851,7 @@
     },
     {
       "repo": "BuilderIO/agent-native",
-      "stars": 7874,
+      "stars": 7875,
       "language": "TypeScript",
       "description": "A framework for building agentic apps",
       "matched": "topic:agent-framework"
@@ -846,7 +865,7 @@
     },
     {
       "repo": "gepa-ai/gepa",
-      "stars": 7813,
+      "stars": 7814,
       "language": "Jupyter Notebook",
       "description": "Optimize prompts, code, and more with AI-powered Reflective Optimization",
       "matched": "topic:llm-agents"
@@ -867,7 +886,7 @@
     },
     {
       "repo": "Mai-with-u/MaiBot",
-      "stars": 7230,
+      "stars": 7229,
       "language": "Python",
       "description": "MaiSaka, an LLM-based intelligent agent, is a digital lifeform devoted to understanding you and interacting in the style of a real human. She does not pursue perfection, nor does she seek efficiency; instead, she values warmth, authenticity, and genuine connection.",
       "matched": "topic:llm-agent"
@@ -909,14 +928,14 @@
     },
     {
       "repo": "Tencent/LoopForge",
-      "stars": 6688,
+      "stars": 6694,
       "language": "Go",
       "description": "Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.",
       "matched": "topic:multi-agent"
     },
     {
       "repo": "netease-youdao/LobsterAI",
-      "stars": 6675,
+      "stars": 6679,
       "language": "TypeScript",
       "description": "Open-source, local-first desktop AI agent powered by DeepSeek Harness (DSH) — native Office editing, browser & computer use, multi-agent, MCP, plugins & scheduled tasks, controllable via WeChat, WeCom, Feishu, DingTalk, QQ, Telegram & Discord.",
       "matched": "topic:multi-agent"
@@ -930,7 +949,7 @@
     },
     {
       "repo": "agentscope-ai/agentscope-java",
-      "stars": 6649,
+      "stars": 6648,
       "language": "Java",
       "description": "Build distributed, production-grade, long-running agents.",
       "matched": "topic:agentic"
@@ -958,7 +977,7 @@
     },
     {
       "repo": "jiwoochris/artex-global",
-      "stars": 6410,
+      "stars": 6414,
       "language": "Go",
       "description": "Global edition of ARTEX — an LLM multi-agent autonomous penetration-testing framework. English default, switchable to Korean/Chinese/Spanish/Japanese. For authorized, defensive and detection use only. (upstream: Autumn-27/ARTEX, AGPL-3.0)",
       "matched": "topic:autonomous-agents"
@@ -975,7 +994,8 @@
       "stars": 6390,
       "language": "Python",
       "description": "🚀 2026 最系统的 AI Agent 速成指南｜智能体实战教程 · 完整学习路径 + 实战项目 + 面试题库 · 对标大模型应用开发工程师岗位 · 覆盖LangChain / LangGraph / Coze / Dify / MCP / skills / LLM / RAG / 提示词 · 企业级部署与微调 · 从0到企业级落地 + 从学习到上线项目 + 面试准备一体化",
-      "matched": "topic:agent-framework"
+      "matched": "topic:agent-framework",
+      "likelyNoise": "topic \"tutorial\""
     },
     {
       "repo": "ModelEngine-Group/nexent",
@@ -1035,7 +1055,7 @@
     },
     {
       "repo": "iflytek/skillhub",
-      "stars": 5563,
+      "stars": 5564,
       "language": "Java",
       "description": "Self-hosted, open-source agent skill registry for enterprises. Publish & version skill packages, govern with RBAC and audit logs, deploy on-premise with Docker or Kubernetes.",
       "matched": "topic:agent-framework"
@@ -1052,14 +1072,16 @@
       "stars": 5114,
       "language": "Python",
       "description": "Hermes Agent 从入门到精通 · 橙皮书系列 · Nous Research 开源 AI Agent 框架实战指南",
-      "matched": "topic:agent-framework"
+      "matched": "topic:agent-framework",
+      "likelyNoise": "topic \"tutorial\""
     },
     {
       "repo": "walkinglabs/hands-on-modern-rl",
       "stars": 5062,
       "language": "Jupyter Notebook",
       "description": "🚀 An open-source, hands-on curriculum bridging the gap from basic RL concepts to LLM alignment, RLVR, and advanced Agentic systems.",
-      "matched": "topic:agentic"
+      "matched": "topic:agentic",
+      "likelyNoise": "topic \"tutorial\""
     },
     {
       "repo": "FellouAI/eko",
@@ -1073,14 +1095,16 @@
       "stars": 4936,
       "language": "JavaScript",
       "description": "Demystify AI agents by building them yourself. Local LLMs, no black boxes, real understanding of function calling, memory, and ReAct patterns.",
-      "matched": "topic:llm-agent"
+      "matched": "topic:llm-agent",
+      "likelyNoise": "topic \"tutorial\""
     },
     {
       "repo": "walkinglabs/awesome-harness-engineering",
       "stars": 4887,
       "language": "",
       "description": "🛠️ Awesome tools & guides for harness engineering.",
-      "matched": "topic:agentic"
+      "matched": "topic:agentic",
+      "likelyNoise": "topic \"awesome\""
     },
     {
       "repo": "ruc-datalab/DeepAnalyze",
@@ -1091,7 +1115,7 @@
     },
     {
       "repo": "openBitFun/OpenBitFun",
-      "stars": 4800,
+      "stars": 4801,
       "language": "Rust",
       "description": "OpenBitFun combines a high-performance agent runtime written in Rust with a polished desktop application. It pairs the depth of a Code Agent with open, general-purpose capabilities for work beyond software development.",
       "matched": "topic:agentic"
@@ -1105,14 +1129,14 @@
     },
     {
       "repo": "TencentCloudADP/youtu-agent",
-      "stars": 4636,
+      "stars": 4637,
       "language": "Python",
       "description": "A simple yet powerful agent framework that delivers with open-source models",
       "matched": "topic:agent-framework"
     },
     {
       "repo": "google-antigravity/antigravity-sdk-python",
-      "stars": 4575,
+      "stars": 4577,
       "language": "Python",
       "description": "A Python library for building AI agents that leverage the full power of Google Antigravity.",
       "matched": "topic:llm-agents"
@@ -1140,7 +1164,7 @@
     },
     {
       "repo": "HolmesGPT/holmesgpt",
-      "stars": 4121,
+      "stars": 4122,
       "language": "Python",
       "description": "SRE Agent - CNCF Sandbox Project",
       "matched": "topic:llm-agent"
@@ -1154,7 +1178,7 @@
     },
     {
       "repo": "eracle/OpenOutreach",
-      "stars": 4030,
+      "stars": 4031,
       "language": "Python",
       "description": "Open-source AI agent for B2B lead generation — describe your product, it finds the people who fit, explains why each one does, and emails them from your mailbox. Self-hosted CLI, one install.",
       "matched": "topic:agentic"
@@ -1234,7 +1258,8 @@
       "stars": 3587,
       "language": "",
       "description": "A curated list of Generative AI tools, works, models, and references",
-      "matched": "topic:llm-agent"
+      "matched": "topic:llm-agent",
+      "likelyNoise": "topic \"awesome\""
     },
     {
       "repo": "sugarforever/chat-ollama",
@@ -1245,7 +1270,7 @@
     },
     {
       "repo": "Armur-Ai/Pentest-Swarm-AI",
-      "stars": 3532,
+      "stars": 3533,
       "language": "Go",
       "description": "Open-source autonomous AI pentester (the open-source XBOW alternative). A swarm of recon, exploit and report agents tests web apps and REST/GraphQL APIs, checks findings with non-LLM verification oracles, and runs on Claude, Gemini, OpenAI-compatible or local Ollama models. Go, AGPL-3.0, alpha.",
       "matched": "topic:llm-agents"
@@ -1280,14 +1305,14 @@
     },
     {
       "repo": "athasdev/athas",
-      "stars": 3335,
+      "stars": 3334,
       "language": "Rust",
       "description": "A lightweight, cross-platform code editor, written in Rust and drawn by the GPU with GPUI, with Git support, AI agents, vim keybindings.",
       "matched": "topic:agentic"
     },
     {
       "repo": "MaxMiksa/Autonomous-Company",
-      "stars": 3236,
+      "stars": 3235,
       "language": "Python",
       "description": "An autonomous company working 24/7 on your own PC - Windows/Linux/macOS.",
       "matched": "topic:autonomous-agents"
@@ -1311,7 +1336,8 @@
       "stars": 3100,
       "language": "Go",
       "description": "Awesome list of 300+ agentic AI resources",
-      "matched": "topic:agentic"
+      "matched": "topic:agentic",
+      "likelyNoise": "description says \"Awesome\""
     },
     {
       "repo": "OpenNSWM-Lab/FAROS",
@@ -1322,7 +1348,7 @@
     },
     {
       "repo": "N1nEmAn/sapper-v2",
-      "stars": 3035,
+      "stars": 3036,
       "language": "Python",
       "description": "The first fruit of the Nüwa tree — an autonomous AI pentest legion (634-team champion, 8h unattended, 1B tokens beat 4.5B). Not just a tool: evolvable by design. Grow your own fruit on the Nüwa Foundation (Create/Language/History).",
       "matched": "topic:autonomous-agents"
