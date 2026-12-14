@@ -9,9 +9,10 @@
  * repo both listed and dismissed.
  *
  * With --base, every repo that is in entries.json but not in the base file must
- * exist, must not be archived, and must have at least MIN_STARS stars. Repos
- * already listed are not re-checked. A maintainer can still merge a PR that
- * fails the star check, when the project is clearly useful.
+ * exist, must not be archived, and must have at least MIN_STARS stars. A
+ * maintainer can still merge a PR that fails the star check, when the project is
+ * clearly useful. It also looks up every listed repo, so two slugs that lead to
+ * the same repo (an old name and a new name) are reported as a duplicate.
  *
  * Problems are printed as GitHub annotations so they show on the PR.
  */
@@ -26,6 +27,8 @@ const SLUG = /^[^/\s]+\/[^/\s]+$/;
 
 const problems = [];
 const problem = (file, msg) => problems.push({ file, msg });
+// Workflow commands end at a newline, so escape it (and %) in anything a PR controls.
+const escapeCommand = (s) => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
 
 const data = JSON.parse(readFileSync(join(ROOT, 'data/entries.json'), 'utf8'));
 const cats = new Set(data.categories);
@@ -57,14 +60,30 @@ if (baseArg >= 0) {
   const basePath = process.argv[baseArg + 1];
   const base = JSON.parse(readFileSync(basePath, 'utf8'));
   const before = new Set(base.entries.map((e) => e.repo.toLowerCase()));
-  const added = data.entries.filter((e) => !before.has(e.repo.toLowerCase()) && SLUG.test(e.repo));
-  console.log(`${added.length} new entries to check against GitHub.`);
+  const added = new Set(
+    data.entries.filter((e) => !before.has(e.repo.toLowerCase()) && SLUG.test(e.repo)).map((e) => e.repo.toLowerCase())
+  );
+  console.log(`${added.size} new entries. Looking up all ${data.entries.length} listed repos on GitHub.`);
   const token = ghToken();
-  const results = await pool(added, 8, (e) => fetchRepo(e.repo, token, 'agentic-ai-index-lint'));
+  const valid = data.entries.filter((e) => SLUG.test(e.repo));
+  const results = await pool(valid, 8, (e) => fetchRepo(e.repo, token, 'agentic-ai-index-lint'));
+
+  // Two slugs that resolve to the same repo (for example an old and a new name).
+  const byName = new Map();
   for (const r of results) {
-    if (r.rateLimited || (r.error && !r.error.startsWith('404'))) {
+    if (!r.fullName) continue;
+    const key = r.fullName.toLowerCase();
+    byName.set(key, [...(byName.get(key) || []), r.slug]);
+  }
+  for (const [name, slugs] of byName) {
+    if (slugs.length > 1) problem('data/entries.json', `${slugs.join(' and ')} are the same repo (${name}). Keep one.`);
+  }
+
+  for (const r of results) {
+    if (!added.has(r.slug.toLowerCase())) continue; // repos already listed are not held to the new rules
+    if (r.error && !r.error.startsWith('404')) {
       // Not the contributor's fault: warn and let a maintainer check by hand.
-      console.log(`::warning file=data/entries.json::Could not check ${r.slug} (${r.error}). A maintainer should check its stars by hand.`);
+      console.log(`::warning file=data/entries.json::${escapeCommand(`Could not check ${r.slug} (${r.error}). A maintainer should check its stars by hand.`)}`);
     } else if (r.error) {
       problem('data/entries.json', `${r.slug} was not found on GitHub (${r.error}).`);
     } else if (r.archived) {
@@ -80,7 +99,7 @@ if (baseArg >= 0) {
   }
 }
 
-for (const p of problems) console.log(`::error file=${p.file}::${p.msg}`);
+for (const p of problems) console.log(`::error file=${p.file}::${escapeCommand(p.msg)}`);
 if (problems.length) {
   console.error(`✖ ${problems.length} problem(s).`);
   process.exit(1);

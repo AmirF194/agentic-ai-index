@@ -25,7 +25,8 @@ If you edit it directly, the next refresh will overwrite you. Instead, edit the 
    node scripts/generate.mjs        # Node 18+, uses your `gh` login or $GITHUB_TOKEN
    ```
 
-   If you can't run it, that's fine — a maintainer or the scheduled job will.
+   If you can't run it, that's fine. The scheduled job will. Do not commit `data/stars.json`:
+   only the refresh workflow writes it, and CI fails a PR that changes it.
 4. Open the PR. CI validates `data/entries.json` (valid slugs, known categories, no duplicates),
    and checks that every project you add has at least 1,000 GitHub stars and is not archived.
    The README itself is regenerated automatically when your entry lands on `main`, and again by

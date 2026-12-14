@@ -18,10 +18,10 @@ every entry live-ranked by GitHub stars and auto-refreshed, so the list never go
 
 ---
 
-**Why another list?** Most agentic-AI lists are hand-maintained and rot within months — the
-largest one hasn't been updated since early 2025, with 800+ contributions stuck in its queue.
-This one **regenerates itself**: humans decide *what* belongs and *where*; a script keeps every
-star count, description, and dead link current. Curation is durable, metadata is automated.
+**Why another list?** Most agentic-AI lists are edited by hand, so they fall behind. The
+largest one has over 1,300 pull requests waiting for review. This list **updates itself**:
+people decide which projects belong and in which category, and a script keeps every star
+count, description and dead link current.
 
 - **Never stale**: a weekly job re-fetches every repo, re-ranks the list by stars, and shows
   which projects gained the most stars in the last month.
@@ -52,7 +52,7 @@ star count, description, and dead link current. Curation is durable, metadata is
 
 ### Rising this month
 
-_Most stars gained since 2026-11-16, among the projects listed below._
+_Most stars gained since 2026-11-16. Projects added after that date are not included yet._
 
 1. **[firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)** `+17.8k` · now ⭐ 220.1k · RAG & Data
 2. **[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)** `+7.9k` · now ⭐ 271.7k · Personal AI Assistants
@@ -92,7 +92,7 @@ _Build and coordinate agents — single-agent loops to multi-agent workflows._
 _Agents that read, write, and ship code — terminals, IDEs, and CI._
 
 - **[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)** `⭐ 294.5k · TypeScript` — DeepSeek Harness: Everything is a Plugin.
-- **[stablyai/orca](https://github.com/stablyai/orca)** `⭐ 180.1k · TypeScript` — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.
+- **[stablyai/orca](https://github.com/stablyai/orca)** `⭐ 180.2k · TypeScript` — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.
 - **[google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)** `⭐ 110k · TypeScript` — An open-source AI agent that brings the power of Gemini directly into your terminal.
 - **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** `⭐ 95.5k · TypeScript` — 🙌 OpenHands: AI-Driven Development
 - **[cline/cline](https://github.com/cline/cline)** `⭐ 72.2k · TypeScript` — Autonomous coding agent as an SDK, IDE extension, or CLI assistant.
@@ -232,21 +232,27 @@ Add one line to [`data/entries.json`](data/entries.json) and open a PR. Full gui
 ## How it stays fresh
 
 [`scripts/generate.mjs`](scripts/generate.mjs) reads the curated seed, fetches live metadata
-from the GitHub API, prunes archived/missing repos, sorts each category by stars, and rewrites
-the block between the `AUTOGEN` markers. A [GitHub Action](.github/workflows/refresh.yml) runs it
-on a schedule and commits any changes — no human in the loop for upkeep.
+from the GitHub API, hides archived and deleted repos, sorts each category by stars, and
+rewrites the block between the `AUTOGEN` markers. It also keeps a history of star counts in
+[`data/stars.json`](data/stars.json) for the Rising section. A
+[GitHub Action](.github/workflows/refresh.yml) runs it every Monday and commits the changes.
+
+Once a month, [`scripts/discover.mjs`](scripts/discover.mjs) searches GitHub for popular agent
+projects that are not listed yet, and opens a triage issue for the maintainer. See
+[How new projects are found](CONTRIBUTING.md#how-new-projects-are-found).
 
 ```bash
 node scripts/generate.mjs          # regenerate README.md
-node scripts/generate.mjs --check  # verify the list is in sync (maintainer convenience)
+node scripts/generate.mjs --check  # exit 1 if README.md is out of date
 node scripts/discover.mjs          # refresh data/candidates.json (new repos to consider)
+node scripts/check-entries.mjs     # validate data/entries.json and data/dismissed.json
 ```
 
 ## Scope
 
 Open-source (or source-available), self-hostable projects that build, run, orchestrate, observe,
-secure, or extend **AI agents**. Inclusion is about usefulness to people building agents, not just
-star count — but we rank by stars so the most-adopted work surfaces first.
+secure, or extend **AI agents**, with at least 1,000 GitHub stars. Each category is sorted by
+stars, so the most-used projects come first.
 
 ## License
 

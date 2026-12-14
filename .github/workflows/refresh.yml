@@ -25,6 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The latest main, not the commit that triggered this run. A run that waited
+          # in the concurrency group then starts from the previous run's bot commit.
+          ref: main
 
       - uses: actions/setup-node@v7
         with:
@@ -33,7 +37,7 @@ jobs:
       - name: Regenerate README and star history from live GitHub data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/generate.mjs
+        run: node scripts/generate.mjs --save-history
 
       - name: Commit if changed
         run: |

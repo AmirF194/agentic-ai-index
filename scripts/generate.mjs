@@ -6,15 +6,18 @@
  * everything that rots: stars, descriptions, language, and dead-link pruning.
  * It rewrites only the block between the AUTOGEN markers in README.md.
  *
- * It also keeps data/stars.json, a history of star counts (one snapshot per run
- * date, kept for KEEP_DAYS days). The "Rising this month" section compares
- * today's counts with the newest snapshot that is at least RISING_DAYS old.
+ * With --save-history it also writes data/stars.json, a history of star counts
+ * (one snapshot per run date, kept for KEEP_DAYS days). Only the refresh workflow
+ * passes it; contributors running this locally leave the history alone. The
+ * "Rising this month" section compares today's counts with the newest snapshot
+ * that is at least RISING_DAYS old.
  *
  * Auth: uses `gh auth token` if available, else $GITHUB_TOKEN, else anonymous
  * (works but rate-limited). No npm dependencies — Node 18+ only.
  *
- *   node scripts/generate.mjs           # write README.md
- *   node scripts/generate.mjs --check   # exit 1 if README would change (CI)
+ *   node scripts/generate.mjs                  # write README.md
+ *   node scripts/generate.mjs --save-history   # also write data/stars.json (refresh workflow)
+ *   node scripts/generate.mjs --check          # exit 1 if README would change
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -116,7 +119,7 @@ function render(categories, results, entries, rising) {
 
   if (rising) {
     toc.push(`- [${RISING_TITLE}](#${anchor(RISING_TITLE)})`);
-    body.push('', `### ${RISING_TITLE}`, '', `_Most stars gained since ${rising.since}, among the projects listed below._`, '');
+    body.push('', `### ${RISING_TITLE}`, '', `_Most stars gained since ${rising.since}. Projects added after that date are not included yet._`, '');
     rising.rows.forEach(({ r, gain, category }, i) => {
       body.push(`${i + 1}. **[${r.fullName}](${r.url})** \`+${fmtStars(gain)}\` · now ⭐ ${fmtStars(r.stars)} · ${category}`);
     });
@@ -156,9 +159,12 @@ if (!token) console.warn('⚠  No GitHub token (gh/GITHUB_TOKEN); running anonym
 console.log(`Fetching ${entries.length} repos…`);
 const results = await pool(entries, CONCURRENCY, (e) => fetchRepo(e.repo, token, 'agentic-ai-index-generator'));
 
-const rateLimited = results.filter((r) => r.rateLimited);
-if (rateLimited.length) {
-  console.error(`✖ ${rateLimited.length} repos hit rate-limiting; aborting to avoid a partial list.`);
+// A 404 means the repo is gone, so it is pruned. Any other error (rate limit,
+// 401, 5xx, network) says nothing about the repo, so stop before writing a
+// partial README or a partial star snapshot.
+const failed = results.filter((r) => r.error && !r.error.startsWith('404'));
+if (failed.length) {
+  console.error(`✖ ${failed.length} repos could not be fetched (${failed[0].slug}: ${failed[0].error}); aborting to avoid a partial list.`);
   process.exit(2);
 }
 
@@ -188,6 +194,6 @@ if (process.argv.includes('--check')) {
 }
 
 writeFileSync(README_PATH, next);
-saveHistory(history, results, today);
+if (process.argv.includes('--save-history')) saveHistory(history, results, today);
 console.log(`✓ Rendered ${total} entries across ${cats} categories.`);
 if (dropped.length) console.log(`  Pruned ${dropped.length}:\n   - ${dropped.join('\n   - ')}`);

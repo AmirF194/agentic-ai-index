@@ -5,7 +5,8 @@
  * to data/candidates.json as a triage queue. A human promotes candidates into
  * entries.json (assigning a category). Discovery is automated, curation stays human.
  *
- * It also checks every listed repo and reports the ones that are archived or gone.
+ * It also checks every listed repo and reports the ones that are archived, deleted
+ * or renamed. If any search query fails, it writes nothing and exits 1.
  *
  * With --issue-body <path>, it writes the text of the monthly triage issue to
  * <path>. The file is only written when there is something to report.
@@ -50,7 +51,7 @@ const NOISE_TOPICS = new Set([
   'interview', 'interview-questions', 'cheatsheet', 'system-prompts',
 ]);
 const NOISE_TEXT =
-  /\b(awesome|curated list|list of|tutorials?|courses?|lessons|learning roadmap|from scratch|interview questions|cheat ?sheet|checklist|tips|best[- ]practices?|leak(?:ed|s)?|guides?)\b|free (?:llm |gpt )?api|教程|指南|入门|速成|免费/i;
+  /\b(awesome|curated list|list of|tutorials?|courses?|lessons|learning roadmap|from scratch|interview questions|cheat ?sheet|checklist|tips|best[- ]practices?|leak(?:ed|s)?|guides?)\b|教程|指南|入门|速成|免费/i;
 
 function noiseReason(c) {
   const topic = c.topics.find((t) => NOISE_TOPICS.has(t));
@@ -64,6 +65,7 @@ function readJson(path, fallback) {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback;
 }
 
+/** Search hits for one query, or null if the request failed. */
 async function search(query, token) {
   const url =
     'https://api.github.com/search/repositories?q=' +
@@ -74,15 +76,11 @@ async function search(query, token) {
     res = await fetch(url, { headers: ghHeaders(token, UA) });
   } catch (e) {
     console.warn(`  ${query}: network error ${e.message}`);
-    return [];
-  }
-  if (res.status === 403 || res.status === 429) {
-    console.warn(`  ${query}: rate limited`);
-    return [];
+    return null;
   }
   if (!res.ok) {
-    console.warn(`  ${query}: HTTP ${res.status}`);
-    return [];
+    console.warn(`  ${query}: HTTP ${res.status}${res.status === 403 || res.status === 429 ? ' (rate limited)' : ''}`);
+    return null;
   }
   const j = await res.json();
   return (j.items || []).map((r) => ({
@@ -95,19 +93,22 @@ async function search(query, token) {
   }));
 }
 
-/** Make untrusted text safe for a Markdown table cell in a GitHub issue. */
+/**
+ * Show untrusted text (a repo description) in the issue as an inline code span.
+ * GitHub does not turn anything inside code into a mention, an issue link, a
+ * link, an image or an HTML entity, so a description cannot ping anyone or
+ * cross-reference other issues. Pipes are escaped so the table keeps its shape;
+ * GFM removes that backslash even inside code. The fence is one backtick longer
+ * than the longest run of backticks in the text.
+ */
 function cell(text, max = 100) {
-  let t = text.length > max ? text.slice(0, max - 3).trimEnd() + '...' : text;
-  return t
-    .replace(/\\/g, '\\\\')
-    .replace(/\|/g, '\\|')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/@/g, '@​') // a zero-width space after @ stops GitHub from pinging anyone
-    .replace(/#(\d)/g, '#​$1'); // and stops #123 from linking to this repo's issues
+  const t = (text.length > max ? text.slice(0, max - 3).trimEnd() + '...' : text).replace(/\|/g, '\\|');
+  if (!t) return '';
+  const fence = '`'.repeat(Math.max(0, ...(t.match(/`+/g) || []).map((run) => run.length)) + 1);
+  return `${fence} ${t} ${fence}`;
 }
 
-function issueBody({ today, shown, hiddenCount, newCount, noise, gone, checkFailed }) {
+function issueBody({ today, shown, hiddenCount, newCount, noise, gone, renamed, checkFailed }) {
   const lines = [
     `Monthly triage for the Agentic AI Index, written by the discover job on ${today}.`,
     '',
@@ -120,6 +121,16 @@ function issueBody({ today, shown, hiddenCount, newCount, noise, gone, checkFail
       for (const g of gone) lines.push(`- \`${g.slug}\`: ${g.reason}`);
       lines.push('');
     }
+  }
+  if (renamed.length) {
+    lines.push(
+      `## Listed projects that were renamed (${renamed.length})`,
+      '',
+      'The README follows the new name already. Update the slug in `data/entries.json`.',
+      ''
+    );
+    for (const r of renamed) lines.push(`- \`${r.slug}\` is now \`${r.fullName}\``);
+    lines.push('');
   }
   if (shown.length) {
     lines.push(
@@ -134,7 +145,7 @@ function issueBody({ today, shown, hiddenCount, newCount, noise, gone, checkFail
     );
     for (const c of shown) {
       lines.push(
-        `| ${c.isNew ? 'new' : ''} | [${c.repo}](https://github.com/${c.repo}) | ${fmtStars(c.stars)} | ${cell(c.language, 20)} | ${cell(c.description)} |`
+        `| ${c.isNew ? 'new' : ''} | [${c.repo}](https://github.com/${c.repo}) | ${fmtStars(c.stars)} | ${c.language} | ${cell(c.description)} |`
       );
     }
     lines.push('');
@@ -147,7 +158,7 @@ function issueBody({ today, shown, hiddenCount, newCount, noise, gone, checkFail
       'Lists, courses and similar. They are in `data/candidates.json` with the reason.',
       ''
     );
-    for (const c of noise) lines.push(`- \`${c.repo}\`: ${cell(c.likelyNoise, 60)}`);
+    for (const c of noise) lines.push(`- \`${c.repo}\`: ${cell(c.likelyNoise, 80)}`);
     lines.push('', '</details>', '');
   }
   return lines.join('\n');
@@ -166,19 +177,49 @@ const token = ghToken();
 if (!token) console.warn('⚠  No GitHub token; search will be heavily rate-limited.');
 
 const data = JSON.parse(readFileSync(join(ROOT, 'data/entries.json'), 'utf8'));
-const listed = new Set(data.entries.map((e) => e.repo.toLowerCase()));
-const dismissed = new Set((readJson(DISMISSED_PATH, { repos: [] }).repos || []).map((r) => r.toLowerCase()));
+const dismissedSlugs = readJson(DISMISSED_PATH, { repos: [] }).repos || [];
 const previous = new Set((readJson(CANDIDATES_PATH, { candidates: [] }).candidates || []).map((c) => c.repo.toLowerCase()));
 
-console.log(`Searching ${QUERIES.length} angles for repos >${STAR_THRESHOLD}★ not already listed…`);
+// Check every listed and dismissed repo first. Search results use a repo's
+// current name, so a repo renamed upstream must be matched by its new name too.
+console.log(`Checking ${data.entries.length} listed and ${dismissedSlugs.length} dismissed repos...`);
+const checks = await pool(data.entries, 8, (e) => fetchRepo(e.repo, token, UA));
+const dismissedChecks = await pool(dismissedSlugs, 8, (slug) => fetchRepo(slug, token, UA));
+const keys = (slugs, results) =>
+  new Set([...slugs.map((s) => s.toLowerCase()), ...results.filter((r) => r.fullName).map((r) => r.fullName.toLowerCase())]);
+const listed = keys(data.entries.map((e) => e.repo), checks);
+const dismissed = keys(dismissedSlugs, dismissedChecks);
+
+const isGone = (r) => r.archived || (r.error && r.error.startsWith('404'));
+const gone = checks.filter(isGone).map((r) => ({ slug: r.slug, reason: r.archived ? 'archived' : r.error }));
+const renamed = checks
+  .filter((r) => r.fullName && r.fullName.toLowerCase() !== r.slug.toLowerCase())
+  .map((r) => ({ slug: r.slug, fullName: r.fullName }));
+const checkFailed = checks.filter((r) => r.error && !isGone(r)).length; // rate limit, network, 5xx
+for (const g of gone) console.log(`   ✖ ${g.slug}: ${g.reason}`);
+for (const r of renamed) console.log(`   renamed: ${r.slug} -> ${r.fullName}`);
+if (checkFailed) console.warn(`  ${checkFailed} listed repos could not be checked.`);
+
+console.log(`Searching ${QUERIES.length} angles for repos >${STAR_THRESHOLD}★ not already listed...`);
 const found = new Map(); // lowercased repo -> candidate (best/first hit wins)
+const failedQueries = [];
 for (const q of QUERIES) {
   const hits = await search(q, token);
+  if (!hits) {
+    failedQueries.push(q);
+    continue;
+  }
   for (const h of hits) {
     const key = h.repo.toLowerCase();
     if (listed.has(key) || dismissed.has(key)) continue;
     if (!found.has(key)) found.set(key, h);
   }
+}
+if (failedQueries.length) {
+  // A partial search would shrink the queue and mislabel next month's "new" rows.
+  // Keep the old candidates.json and fail the run, so a person sees it and reruns.
+  console.error(`✖ ${failedQueries.length} search queries failed (${failedQueries.join(', ')}). Nothing written.`);
+  process.exit(1);
 }
 
 const candidates = [...found.values()]
@@ -207,24 +248,15 @@ const noise = candidates.filter((c) => c.likelyNoise);
 console.log(`✓ ${candidates.length} candidates written to data/candidates.json (${noise.length} look like noise)`);
 for (const c of real.slice(0, 10)) console.log(`   ${String(c.stars).padStart(7)}★  ${c.repo}`);
 
-// Health check of every listed repo: archived, deleted, or unreachable.
-console.log(`Checking ${data.entries.length} listed repos...`);
-const checks = await pool(data.entries, 8, (e) => fetchRepo(e.repo, token, UA));
-const isGone = (r) => r.archived || (r.error && r.error.startsWith('404'));
-const gone = checks.filter(isGone).map((r) => ({ slug: r.slug, reason: r.archived ? 'archived' : r.error }));
-const checkFailed = checks.filter((r) => r.error && !isGone(r)).length; // rate limit, network, 5xx
-for (const g of gone) console.log(`   ✖ ${g.slug}: ${g.reason}`);
-if (checkFailed) console.warn(`  ${checkFailed} listed repos could not be checked.`);
-
 if (issuePath) {
-  if (!real.length && !gone.length && !checkFailed) {
+  if (!real.length && !gone.length && !renamed.length && !checkFailed) {
     console.log('Nothing to triage; no issue body written.');
   } else {
     const shown = real.slice(0, ISSUE_ROWS).map((c) => ({ ...c, isNew: !previous.has(c.repo.toLowerCase()) }));
     const newCount = real.filter((c) => !previous.has(c.repo.toLowerCase())).length;
     writeFileSync(
       issuePath,
-      issueBody({ today, shown, hiddenCount: real.length - shown.length, newCount, noise, gone, checkFailed })
+      issueBody({ today, shown, hiddenCount: real.length - shown.length, newCount, noise, gone, renamed, checkFailed })
     );
     console.log(`✓ Triage issue body written to ${issuePath}`);
   }
