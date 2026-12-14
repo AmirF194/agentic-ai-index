@@ -251,8 +251,8 @@ node scripts/check-entries.mjs     # validate data/entries.json and data/dismiss
 ## Scope
 
 Open-source (or source-available), self-hostable projects that build, run, orchestrate, observe,
-secure, or extend **AI agents**, with at least 1,000 GitHub stars. Each category is sorted by
-stars, so the most-used projects come first.
+secure, or extend **AI agents**. New entries need at least 1,000 GitHub stars. Each category is
+sorted by stars, so the most-used projects come first.
 
 ## License
 

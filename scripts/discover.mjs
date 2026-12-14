@@ -83,6 +83,10 @@ async function search(query, token) {
     return null;
   }
   const j = await res.json();
+  if (j.incomplete_results) {
+    console.warn(`  ${query}: GitHub returned incomplete results (search timed out)`);
+    return null;
+  }
   return (j.items || []).map((r) => ({
     repo: r.full_name,
     stars: r.stargazers_count,
@@ -98,14 +102,14 @@ async function search(query, token) {
  * GitHub does not turn anything inside code into a mention, an issue link, a
  * link, an image or an HTML entity, so a description cannot ping anyone or
  * cross-reference other issues. Pipes are escaped so the table keeps its shape;
- * GFM removes that backslash even inside code. The fence is one backtick longer
- * than the longest run of backticks in the text.
+ * GFM removes that backslash even inside code. Backticks in the text are swapped
+ * for a look-alike, because GitHub drops code spans whose fence is 80+ backticks.
  */
 function cell(text, max = 100) {
-  const t = (text.length > max ? text.slice(0, max - 3).trimEnd() + '...' : text).replace(/\|/g, '\\|');
-  if (!t) return '';
-  const fence = '`'.repeat(Math.max(0, ...(t.match(/`+/g) || []).map((run) => run.length)) + 1);
-  return `${fence} ${t} ${fence}`;
+  const t = (text.length > max ? text.slice(0, max - 3).trimEnd() + '...' : text)
+    .replace(/`/g, '\u02cb') // a look-alike, so a one-backtick fence always works
+    .replace(/\|/g, '\\|');
+  return t ? `\` ${t} \`` : '';
 }
 
 function issueBody({ today, shown, hiddenCount, newCount, noise, gone, renamed, checkFailed }) {
@@ -190,12 +194,12 @@ const keys = (slugs, results) =>
 const listed = keys(data.entries.map((e) => e.repo), checks);
 const dismissed = keys(dismissedSlugs, dismissedChecks);
 
-const isGone = (r) => r.archived || (r.error && r.error.startsWith('404'));
+const isGone = (r) => r.archived || r.gone;
 const gone = checks.filter(isGone).map((r) => ({ slug: r.slug, reason: r.archived ? 'archived' : r.error }));
 const renamed = checks
   .filter((r) => r.fullName && r.fullName.toLowerCase() !== r.slug.toLowerCase())
   .map((r) => ({ slug: r.slug, fullName: r.fullName }));
-const checkFailed = checks.filter((r) => r.error && !isGone(r)).length; // rate limit, network, 5xx
+const checkFailed = checks.filter((r) => r.error && !r.gone).length; // rate limit, network, 5xx
 for (const g of gone) console.log(`   ✖ ${g.slug}: ${g.reason}`);
 for (const r of renamed) console.log(`   renamed: ${r.slug} -> ${r.fullName}`);
 if (checkFailed) console.warn(`  ${checkFailed} listed repos could not be checked.`);

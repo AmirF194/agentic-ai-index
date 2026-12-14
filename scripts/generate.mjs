@@ -159,10 +159,10 @@ if (!token) console.warn('⚠  No GitHub token (gh/GITHUB_TOKEN); running anonym
 console.log(`Fetching ${entries.length} repos…`);
 const results = await pool(entries, CONCURRENCY, (e) => fetchRepo(e.repo, token, 'agentic-ai-index-generator'));
 
-// A 404 means the repo is gone, so it is pruned. Any other error (rate limit,
-// 401, 5xx, network) says nothing about the repo, so stop before writing a
-// partial README or a partial star snapshot.
-const failed = results.filter((r) => r.error && !r.error.startsWith('404'));
+// A deleted or blocked repo (gone) is pruned. Any other error (rate limit, 401,
+// 5xx, network) says nothing about the repo, so stop before writing a partial
+// README or a partial star snapshot.
+const failed = results.filter((r) => r.error && !r.gone);
 if (failed.length) {
   console.error(`✖ ${failed.length} repos could not be fetched (${failed[0].slug}: ${failed[0].error}); aborting to avoid a partial list.`);
   process.exit(2);

@@ -43,7 +43,7 @@ jobs:
           # Only the refresh workflow writes the star history. A PR that changes it
           # could fake the Rising section.
           if git cat-file -e HEAD^1:data/stars.json 2>/dev/null && ! git diff --quiet HEAD^1 HEAD -- data/stars.json; then
-            echo "::error file=data/stars.json::data/stars.json is written by the refresh workflow. Leave it out of your PR: git checkout origin/main -- data/stars.json"
+            echo "::error file=data/stars.json::data/stars.json is written by the refresh workflow. Leave it out of your PR: restore it to the version on the main branch of this repo."
             status=1
           fi
           # Compare with the base so only newly added repos get the star check.

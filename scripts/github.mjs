@@ -21,7 +21,9 @@ export function ghHeaders(token, userAgent) {
 
 /**
  * Live metadata for one repo. Renamed repos are followed (fetch follows the
- * redirect). On failure returns { slug, error } instead of throwing.
+ * redirect). On failure returns { slug, error } instead of throwing, with
+ * gone: true when the repo will not come back by itself (deleted, or blocked by
+ * GitHub, for example after a DMCA notice) and rateLimited: true for rate limits.
  */
 export async function fetchRepo(slug, token, userAgent = 'agentic-ai-index') {
   let res;
@@ -30,7 +32,17 @@ export async function fetchRepo(slug, token, userAgent = 'agentic-ai-index') {
   } catch (e) {
     return { slug, error: `network: ${e.message}` };
   }
-  if (res.status === 404) return { slug, error: '404 (renamed or deleted)' };
+  if (res.status === 404) return { slug, error: '404 (deleted)', gone: true };
+  if (res.status === 451 || res.status === 403) {
+    // A blocked repo answers 451, or 403 with a "block" object. A plain 403 is a rate limit.
+    let body = {};
+    try {
+      body = await res.json();
+    } catch {}
+    if (res.status === 451 || body.block) {
+      return { slug, error: `blocked by GitHub (${(body.block && body.block.reason) || res.status})`, gone: true };
+    }
+  }
   if (res.status === 403 || res.status === 429) return { slug, error: `${res.status} (rate limited)`, rateLimited: true };
   if (!res.ok) return { slug, error: `HTTP ${res.status}` };
   const j = await res.json();

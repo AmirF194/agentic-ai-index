@@ -9,10 +9,11 @@
  * repo both listed and dismissed.
  *
  * With --base, every repo that is in entries.json but not in the base file must
- * exist, must not be archived, and must have at least MIN_STARS stars. A
- * maintainer can still merge a PR that fails the star check, when the project is
- * clearly useful. It also looks up every listed repo, so two slugs that lead to
- * the same repo (an old name and a new name) are reported as a duplicate.
+ * exist, must not be archived, must not be a repo already listed under another
+ * name, and must have at least MIN_STARS stars. A maintainer can still merge a
+ * PR that fails the star check, when the project is clearly useful. A repo that
+ * was listed at the last refresh (its current name is in the newest snapshot in
+ * data/stars.json) counts as a slug update, so it skips the star check.
  *
  * Problems are printed as GitHub annotations so they show on the PR.
  */
@@ -57,37 +58,54 @@ if (existsSync(dismissedPath)) {
 
 const baseArg = process.argv.indexOf('--base');
 if (baseArg >= 0) {
-  const basePath = process.argv[baseArg + 1];
-  const base = JSON.parse(readFileSync(basePath, 'utf8'));
+  const base = JSON.parse(readFileSync(process.argv[baseArg + 1], 'utf8'));
   const before = new Set(base.entries.map((e) => e.repo.toLowerCase()));
-  const added = new Set(
-    data.entries.filter((e) => !before.has(e.repo.toLowerCase()) && SLUG.test(e.repo)).map((e) => e.repo.toLowerCase())
-  );
-  console.log(`${added.size} new entries. Looking up all ${data.entries.length} listed repos on GitHub.`);
-  const token = ghToken();
   const valid = data.entries.filter((e) => SLUG.test(e.repo));
-  const results = await pool(valid, 8, (e) => fetchRepo(e.repo, token, 'agentic-ai-index-lint'));
+  const added = valid.filter((e) => !before.has(e.repo.toLowerCase()));
+  const kept = valid.filter((e) => before.has(e.repo.toLowerCase()));
 
-  // Two slugs that resolve to the same repo (for example an old and a new name).
-  const byName = new Map();
-  for (const r of results) {
-    if (!r.fullName) continue;
-    const key = r.fullName.toLowerCase();
-    byName.set(key, [...(byName.get(key) || []), r.slug]);
-  }
-  for (const [name, slugs] of byName) {
-    if (slugs.length > 1) problem('data/entries.json', `${slugs.join(' and ')} are the same repo (${name}). Keep one.`);
+  // Current names of the repos listed at the last refresh, from the newest star
+  // snapshot. Using them saves looking up every listed repo on every PR.
+  const starsPath = join(ROOT, 'data/stars.json');
+  const snapshots = existsSync(starsPath) ? JSON.parse(readFileSync(starsPath, 'utf8')).snapshots || [] : [];
+  const known = new Set(Object.keys((snapshots[snapshots.length - 1] || {}).stars || {}));
+  // Listed repos whose slug is not a current name (renamed upstream, or added
+  // since the last refresh) are looked up, so duplicates under an old name are caught.
+  const unknownKept = kept.filter((e) => !known.has(e.repo.toLowerCase()));
+  console.log(`${added.length} new entries; looking up those and ${unknownKept.length} listed repos not in data/stars.json.`);
+
+  const token = ghToken();
+  const lookup = (e) => fetchRepo(e.repo, token, 'agentic-ai-index-lint');
+  const [addedResults, keptResults] = await Promise.all([pool(added, 8, lookup), pool(unknownKept, 8, lookup)]);
+
+  const keptNames = new Map(); // current name (lowercase) -> slug in entries.json
+  for (const e of kept) if (known.has(e.repo.toLowerCase())) keptNames.set(e.repo.toLowerCase(), e.repo);
+  for (const r of keptResults) {
+    if (r.fullName) keptNames.set(r.fullName.toLowerCase(), r.slug);
+    else if (!r.gone) console.log(`::warning file=data/entries.json::${escapeCommand(`Could not look up ${r.slug} (${r.error}), so the duplicate check may be incomplete.`)}`);
   }
 
-  for (const r of results) {
-    if (!added.has(r.slug.toLowerCase())) continue; // repos already listed are not held to the new rules
-    if (r.error && !r.error.startsWith('404')) {
+  const addedNames = new Map();
+  for (const r of addedResults) {
+    if (r.error && !r.gone) {
       // Not the contributor's fault: warn and let a maintainer check by hand.
-      console.log(`::warning file=data/entries.json::${escapeCommand(`Could not check ${r.slug} (${r.error}). A maintainer should check its stars by hand.`)}`);
-    } else if (r.error) {
-      problem('data/entries.json', `${r.slug} was not found on GitHub (${r.error}).`);
+      console.log(`::warning file=data/entries.json::${escapeCommand(`Could not check ${r.slug} (${r.error}). A maintainer should check it by hand.`)}`);
+      continue;
+    }
+    if (r.gone) {
+      problem('data/entries.json', `${r.slug} was not found on GitHub or is blocked (${r.error}).`);
+      continue;
+    }
+    const name = r.fullName.toLowerCase();
+    if (keptNames.has(name)) {
+      problem('data/entries.json', `${r.slug} is the same repo as ${keptNames.get(name)} (${r.fullName}). Keep one.`);
+    } else if (addedNames.has(name)) {
+      problem('data/entries.json', `${r.slug} and ${addedNames.get(name)} are the same repo (${r.fullName}). Keep one.`);
     } else if (r.archived) {
       problem('data/entries.json', `${r.slug} is archived. Archived repos are not listed.`);
+    } else if (known.has(name)) {
+      // Listed at the last refresh under another slug: this is a slug update, not a new project.
+      console.log(`  ok: ${r.fullName} was already listed (slug update)`);
     } else if (r.stars < MIN_STARS) {
       problem(
         'data/entries.json',
@@ -96,6 +114,7 @@ if (baseArg >= 0) {
     } else {
       console.log(`  ok: ${r.fullName} (${r.stars} stars)`);
     }
+    addedNames.set(name, r.slug);
   }
 }
 
