@@ -90,6 +90,7 @@
     { "repo": "firecrawl/firecrawl", "category": "RAG & Data" },
 
     { "repo": "openclaw/openclaw", "category": "Personal AI Assistants" },
+    { "repo": "Orkas-AI/Orkas", "category": "Personal AI Assistants" },
     { "repo": "NousResearch/hermes-agent", "category": "Personal AI Assistants" },
     { "repo": "JuliusBrussee/caveman", "category": "Personal AI Assistants" }
   ]
