@@ -29,7 +29,7 @@ star count, description, and dead link current. Curation is durable, metadata is
 
 <!-- AUTOGEN:START -->
 
-> **63 projects** · **13 categories** · ranked by GitHub stars · auto-refreshed **2026-12-14**
+> **64 projects** · **13 categories** · ranked by GitHub stars · auto-refreshed **2026-12-14**
 
 **Contents**
 
@@ -43,7 +43,7 @@ star count, description, and dead link current. Curation is durable, metadata is
 - [Security & Guardrails](#security--guardrails) <sub>·&nbsp;2</sub>
 - [Voice & Multimodal Agents](#voice--multimodal-agents) <sub>·&nbsp;3</sub>
 - [Research Agents](#research-agents) <sub>·&nbsp;2</sub>
-- [Platforms & Low-Code](#platforms--low-code) <sub>·&nbsp;5</sub>
+- [Platforms & Low-Code](#platforms--low-code) <sub>·&nbsp;6</sub>
 - [RAG & Data](#rag--data) <sub>·&nbsp;3</sub>
 - [Personal AI Assistants](#personal-ai-assistants) <sub>·&nbsp;4</sub>
 
@@ -157,6 +157,7 @@ _Visual builders and platforms for shipping agentic apps._
 - **[open-webui/open-webui](https://github.com/open-webui/open-webui)** `⭐ 161k · Svelte` — User-friendly AI Interface (Supports Ollama, OpenAI API, ...)
 - **[lobehub/lobehub](https://github.com/lobehub/lobehub)** `⭐ 86.7k · TypeScript` — 🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.
 - **[Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm)** `⭐ 69.2k · JavaScript` — Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience
+- **[Ontheia/ontheia](https://github.com/Ontheia/ontheia)** `⭐ 12 · TypeScript` — Self-hosted AI agent platform — multi-provider, multi-user, MCP-native, with skills, artifacts, and GDPR by design.
 
 ### RAG & Data
 
