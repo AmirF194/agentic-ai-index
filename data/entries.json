@@ -77,6 +77,7 @@
     { "repo": "promptfoo/promptfoo", "category": "Observability & Evaluation" },
     { "repo": "confident-ai/deepeval", "category": "Observability & Evaluation" },
     { "repo": "traceloop/openllmetry", "category": "Observability & Evaluation" },
+    { "repo": "traceroot-ai/traceroot", "category": "Observability & Evaluation" },
 
     { "repo": "NVIDIA-NeMo/Guardrails", "category": "Security & Guardrails" },
     { "repo": "guardrails-ai/guardrails", "category": "Security & Guardrails" },
