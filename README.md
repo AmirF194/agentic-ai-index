@@ -31,24 +31,24 @@ count, description and dead link current.
 
 <!-- AUTOGEN:START -->
 
-> **85 projects** · **13 categories** · ranked by GitHub stars · auto-refreshed **2026-12-22**
+> **119 projects** · **13 categories** · ranked by GitHub stars · auto-refreshed **2026-12-22**
 
 **Contents**
 
 - [Rising this month](#rising-this-month)
-- [Agent Frameworks & Orchestration](#agent-frameworks--orchestration) <sub>·&nbsp;17</sub>
-- [Coding Agents](#coding-agents) <sub>·&nbsp;12</sub>
-- [Browser & Computer Use](#browser--computer-use) <sub>·&nbsp;5</sub>
-- [Memory & Context](#memory--context) <sub>·&nbsp;5</sub>
-- [Tool Use & MCP](#tool-use--mcp) <sub>·&nbsp;3</sub>
-- [LLM Infrastructure & Gateways](#llm-infrastructure--gateways) <sub>·&nbsp;6</sub>
+- [Agent Frameworks & Orchestration](#agent-frameworks--orchestration) <sub>·&nbsp;25</sub>
+- [Coding Agents](#coding-agents) <sub>·&nbsp;17</sub>
+- [Browser & Computer Use](#browser--computer-use) <sub>·&nbsp;9</sub>
+- [Memory & Context](#memory--context) <sub>·&nbsp;6</sub>
+- [Tool Use & MCP](#tool-use--mcp) <sub>·&nbsp;5</sub>
+- [LLM Infrastructure & Gateways](#llm-infrastructure--gateways) <sub>·&nbsp;7</sub>
 - [Observability & Evaluation](#observability--evaluation) <sub>·&nbsp;7</sub>
 - [Security & Guardrails](#security--guardrails) <sub>·&nbsp;3</sub>
 - [Voice & Multimodal Agents](#voice--multimodal-agents) <sub>·&nbsp;3</sub>
-- [Research Agents](#research-agents) <sub>·&nbsp;3</sub>
-- [Platforms & Low-Code](#platforms--low-code) <sub>·&nbsp;9</sub>
-- [RAG & Data](#rag--data) <sub>·&nbsp;5</sub>
-- [Personal AI Assistants](#personal-ai-assistants) <sub>·&nbsp;7</sub>
+- [Research Agents](#research-agents) <sub>·&nbsp;4</sub>
+- [Platforms & Low-Code](#platforms--low-code) <sub>·&nbsp;12</sub>
+- [RAG & Data](#rag--data) <sub>·&nbsp;6</sub>
+- [Personal AI Assistants](#personal-ai-assistants) <sub>·&nbsp;15</sub>
 
 ### Rising this month
 
@@ -77,14 +77,22 @@ _Build and coordinate agents — single-agent loops to multi-agent workflows._
 - **[agno-agi/agno](https://github.com/agno-agi/agno)** `⭐ 43.6k · Python` — The proactive agent platform
 - **[CopilotKit/CopilotKit](https://github.com/CopilotKit/CopilotKit)** `⭐ 39.4k · TypeScript` — The Frontend Stack for Agents & Generative UI. React, Angular, Mobile, Slack, and more. Makers of the AG-UI Protocol
 - **[agentscope-ai/agentscope](https://github.com/agentscope-ai/agentscope)** `⭐ 37.9k · Python` — Build and run agents you can see, understand and trust.
+- **[conductor-oss/conductor](https://github.com/conductor-oss/conductor)** `⭐ 32.6k · Java` — Durable workflow and agent orchestration. Open-source durable execution for workflows, microservices, and AI agents. Created at Netflix.
 - **[openai/openai-agents-python](https://github.com/openai/openai-agents-python)** `⭐ 31.5k · Python` — A lightweight, powerful framework for multi-agent workflows
 - **[google/adk-python](https://github.com/google/adk-python)** `⭐ 22.8k · Python` — An open-source, code-first Python toolkit for building, evaluating, and deploying sophisticated AI agents with flexibility and control.
 - **[pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai)** `⭐ 21.9k · Python` — How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.
 - **[elizaOS/eliza](https://github.com/elizaOS/eliza)** `⭐ 20k · TypeScript` — Open source agentic operating system
+- **[emcie-co/parlant](https://github.com/emcie-co/parlant)** `⭐ 18.4k · Python` — Parlant lets you build and operate reliable CX and support agents from your own AI coding agents.
 - **[camel-ai/camel](https://github.com/camel-ai/camel)** `⭐ 18.2k · Python` — 🐫 CAMEL: The first and the best multi-agent framework. Finding the Scaling Law of Agents. https://www.camel-ai.org
+- **[alibaba/spring-ai-alibaba](https://github.com/alibaba/spring-ai-alibaba)** `⭐ 11.3k · Java` — Agentic AI Framework for Java Developers
+- **[MervinPraison/PraisonAI](https://github.com/MervinPraison/PraisonAI)** `⭐ 10.6k · Python` — Open-source Python framework for AI agent teams. Run them in Telegram, Discord, Slack or WhatsApp, on a schedule with spend caps, or fully offline on your own computer.
 - **[strands-agents/harness-sdk](https://github.com/strands-agents/harness-sdk)** `⭐ 9.6k · TypeScript` — Build an agent harness and control it end-to-end. Open-source SDK for production AI agents in Python & TypeScript - any model, any cloud.
+- **[BuilderIO/agent-native](https://github.com/BuilderIO/agent-native)** `⭐ 7.9k · TypeScript` — A framework for building agentic apps
 - **[kyegomez/swarms](https://github.com/kyegomez/swarms)** `⭐ 7.5k · Python` — The Enterprise-Grade Multi-Agent Orchestration Framework. Website: https://swarms.ai
 - **[ag2ai/ag2](https://github.com/ag2ai/ag2)** `⭐ 5.1k · Python` — AG2 (formerly AutoGen): The Open-Source AgentOS.Join us at: https://discord.gg/sNGSwQME3x
+- **[google-antigravity/antigravity-sdk-python](https://github.com/google-antigravity/antigravity-sdk-python)** `⭐ 4.7k · Python` — A Python library for building AI agents that leverage the full power of Google Antigravity.
+- **[langroid/langroid](https://github.com/langroid/langroid)** `⭐ 4.2k · Python` — Harness LLMs with Multi-Agent Programming
+- **[evalstate/fast-agent](https://github.com/evalstate/fast-agent)** `⭐ 4k · Python` — Code, Build and Evaluate agents - excellent Model and Skills/MCP/ACP/A2A Support
 - **[aai-labs/agent-barn](https://github.com/aai-labs/agent-barn)** `⭐ 121 · Python` — Open-source control plane for AI agents on your own Kubernetes infrastructure, with per-agent costs, access controls, and audit logs.
 
 ### Coding Agents
@@ -98,10 +106,15 @@ _Agents that read, write, and ship code — terminals, IDEs, and CI._
 - **[cline/cline](https://github.com/cline/cline)** `⭐ 72.3k · TypeScript` — Autonomous coding agent as an SDK, IDE extension, or CLI assistant.
 - **[aaif-goose/goose](https://github.com/aaif-goose/goose)** `⭐ 58.1k · Rust` — an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM
 - **[Aider-AI/aider](https://github.com/Aider-AI/aider)** `⭐ 50.6k · Python` — aider is AI pair programming in your terminal
+- **[can1357/oh-my-pi](https://github.com/can1357/oh-my-pi)** `⭐ 41.8k · TypeScript` — ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.
+- **[codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale)** `⭐ 41.3k · Rust` — Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **[continuedev/continue](https://github.com/continuedev/continue)** `⭐ 36.7k · TypeScript` — open-source coding agent
 - **[oraios/serena](https://github.com/oraios/serena)** `⭐ 32.5k · Python` — A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities - the IDE for your agent
 - **[QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)** `⭐ 31.5k · TypeScript` — Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) & SDK.
+- **[1jehuang/jcode](https://github.com/1jehuang/jcode)** `⭐ 23.7k · Rust` — High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **[SWE-agent/SWE-agent](https://github.com/SWE-agent/SWE-agent)** `⭐ 21k · Python` — SWE-agent takes a GitHub issue and tries to automatically fix it, using your LM of choice. It can also be employed for offensive cybersecurity or competitive coding challenges. [NeurIPS 2024]
+- **[HKUDS/DeepCode](https://github.com/HKUDS/DeepCode)** `⭐ 16.9k · Python` — "DeepCode: Open Agentic Coding (Agent Harness & Loop Engineering & Multi-Agent Orchestration)"
+- **[OrchestratorInc/agent-orchestrator](https://github.com/OrchestratorInc/agent-orchestrator)** `⭐ 16.1k · TypeScript` — Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, Windows, Linux) + iPhone & Android apps. Supports Claude Code, Codex & 35+ coding agents.
 - **[gptme/gptme](https://github.com/gptme/gptme)** `⭐ 4.5k · Python` — Your agent in your terminal, equipped with local tools: writes code, uses the terminal, browses the web. Make your own persistent autonomous agent on top!
 
 ### Browser & Computer Use
@@ -111,7 +124,11 @@ _Agents that drive a browser, a desktop, or a sandbox._
 - **[browser-use/browser-use](https://github.com/browser-use/browser-use)** `⭐ 124.1k · Python` — Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.
 - **[microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp)** `⭐ 41.3k · TypeScript` — Playwright MCP server
 - **[trycua/cua](https://github.com/trycua/cua)** `⭐ 36.8k · Rust` — Scale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data generation.
+- **[jackwener/OpenCLI](https://github.com/jackwener/OpenCLI)** `⭐ 33.7k · JavaScript` — Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.
+- **[citrolabs/ego-lite](https://github.com/citrolabs/ego-lite)** `⭐ 29.3k · JavaScript` — The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.
+- **[browser-use/browser-harness](https://github.com/browser-use/browser-harness)** `⭐ 19.6k · Python` — Let Claude Code, Codex or Cursor use your real Chrome, logged in as you. One prompt to set up. Open source, MIT.
 - **[opensandbox-group/OpenSandbox](https://github.com/opensandbox-group/OpenSandbox)** `⭐ 18.6k · Go` — Secure, Fast, and Extensible Sandbox runtime for AI agents.
+- **[browser-use/web-ui](https://github.com/browser-use/web-ui)** `⭐ 16.7k · Python` — 🖥️ Run AI Agent in your browser.
 - **[e2b-dev/E2B](https://github.com/e2b-dev/E2B)** `⭐ 15.3k · Python` — Open-source, secure environment with real-world tools for enterprise-grade agents.
 
 ### Memory & Context
@@ -123,14 +140,17 @@ _Long-term memory, state, and context management for agents._
 - **[topoteretes/cognee](https://github.com/topoteretes/cognee)** `⭐ 34.1k · Python` — Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free
 - **[TencentCloud/TencentDB-Agent-Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory)** `⭐ 31.6k · TypeScript` — TencentDB Agent Memory is a team-level memory hub for AI Agents — turning conversations, docs, and code into four reusable memory assets (Chat Memory, Skill, LLM-Wiki, Code-Graph) that are governed, shared, and equipped across agents and frameworks.
 - **[letta-ai/letta](https://github.com/letta-ai/letta)** `⭐ 25.8k` — Platform for stateful agents: AI with advanced memory that can learn and self-improve over time.
+- **[Mirix-AI/MIRIX](https://github.com/Mirix-AI/MIRIX)** `⭐ 3.5k · Python` — Mirix is a multi-agent personal assistant designed to track on-screen activities and answer user questions intelligently. By capturing real-time visual data and consolidating it into structured memories, Mirix transforms raw inputs into a rich knowledge base that adapts to your digital experiences.
 
 ### Tool Use & MCP
 
 _Tool-calling platforms and the Model Context Protocol ecosystem._
 
+- **[Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)** `⭐ 123k · Python` — Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.
 - **[modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers)** `⭐ 93.1k · TypeScript` — Model Context Protocol Reference Servers
 - **[upstash/context7](https://github.com/upstash/context7)** `⭐ 66.8k · TypeScript` — Context7 Platform -- Up-to-date docs for AI agents
 - **[IBM/mcp-context-forge](https://github.com/IBM/mcp-context-forge)** `⭐ 5.1k · Python` — An AI Gateway, registry, and proxy that sits in front of any MCP, A2A, or REST/gRPC APIs, exposing a unified endpoint with centralized discovery, guardrails and management. Optimizes Agent & Tool calling, and supports plugins.
+- **[strukto-ai/mirage](https://github.com/strukto-ai/mirage)** `⭐ 4.1k · TypeScript` — A virtual terminal and virtual filesystem for AI agents. Mount S3, Google Drive, Slack, Gmail, GitHub and databases as files and run bash over them, in Python or TypeScript.
 
 ### LLM Infrastructure & Gateways
 
@@ -141,6 +161,7 @@ _The plumbing agents run on — gateways, routers, runtimes, and programming lay
 - **[BerriAI/litellm](https://github.com/BerriAI/litellm)** `⭐ 65.5k · Python` — The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]
 - **[run-llama/llama_index](https://github.com/run-llama/llama_index)** `⭐ 53.4k · Python` — LlamaIndex is the document processing platform for AI
 - **[stanfordnlp/dspy](https://github.com/stanfordnlp/dspy)** `⭐ 39.6k · Python` — DSPy: The framework for programming—not prompting—language models
+- **[gepa-ai/gepa](https://github.com/gepa-ai/gepa)** `⭐ 7.9k · Jupyter Notebook` — Optimize prompts, code, and more with AI-powered Reflective Optimization
 - **[Mirascope/mirascope](https://github.com/Mirascope/mirascope)** `⭐ 1.5k · Python` — The LLM Anti-Framework
 
 ### Observability & Evaluation
@@ -178,6 +199,7 @@ _Autonomous research and long-horizon information-gathering agents._
 - **[bytedance/deer-flow](https://github.com/bytedance/deer-flow)** `⭐ 86.7k · Python` — An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.
 - **[assafelovic/gpt-researcher](https://github.com/assafelovic/gpt-researcher)** `⭐ 31.3k · Python` — An autonomous agent that conducts deep research on any data using any LLM providers
 - **[MiroMindAI/MiroThinker](https://github.com/MiroMindAI/MiroThinker)** `⭐ 8.5k · Python` — MiroThinker is a deep research agent optimized for complex research and prediction tasks. Our latest models, MiroThinker-1.7, achieves 74.0 and 75.3 on the BrowseComp and BrowseComp Zh, respectively.
+- **[ruc-datalab/DeepAnalyze](https://github.com/ruc-datalab/DeepAnalyze)** `⭐ 4.9k · Python` — DeepAnalyze is the first agentic LLM for autonomous data science. 🎈你的AI数据分析师，自动分析大量数据，一键生成专业分析报告！
 
 ### Platforms & Low-Code
 
@@ -191,6 +213,9 @@ _Visual builders and platforms for shipping agentic apps._
 - **[Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm)** `⭐ 69.5k · JavaScript` — Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience
 - **[LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)** `⭐ 48.5k · TypeScript` — The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.
 - **[activepieces/activepieces](https://github.com/activepieces/activepieces)** `⭐ 26.3k · TypeScript` — AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents
+- **[kortix-ai/CompanyOS](https://github.com/kortix-ai/CompanyOS)** `⭐ 20.9k · TypeScript` — Kortix CompanyOS – the open-source operating system for the AI-native company. Connect every data source, orchestrate agents, and keep their skills, memory and connectors in one git repo you own. Any model, in our cloud or yours.
+- **[iflytek/astron-agent](https://github.com/iflytek/astron-agent)** `⭐ 9k · Python` — Enterprise-grade, commercial-friendly agentic workflow platform for building next-generation SuperAgents.
+- **[ModelEngine-Group/nexent](https://github.com/ModelEngine-Group/nexent)** `⭐ 6.5k · Python` — Nexent is a zero-code platform for auto-generating production-grade AI agents using Harness Engineering principles — unified tools, skills, memory, and orchestration with built-in constraints, feedback loops, and control planes.
 - **[Ontheia/ontheia](https://github.com/Ontheia/ontheia)** `⭐ 14 · TypeScript` — Self-hosted AI agent platform — multi-provider, multi-user, MCP-native, with skills, artifacts, and GDPR by design.
 
 ### RAG & Data
@@ -198,6 +223,7 @@ _Visual builders and platforms for shipping agentic apps._
 _Retrieval, scraping, and data pipelines that feed agents._
 
 - **[firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)** `⭐ 223.1k · TypeScript` — Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
+- **[Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify)** `⭐ 164k · Python` — Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.
 - **[infiniflow/ragflow](https://github.com/infiniflow/ragflow)** `⭐ 95.8k · Go` — RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.
 - **[unclecode/crawl4ai](https://github.com/unclecode/crawl4ai)** `⭐ 89.3k · Python` — Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1,000 credits a month, no card. Fully open source: this repo is the Apache-2.0 crawler that powers it, and you can self-host it.
 - **[Tencent/WeKnora](https://github.com/Tencent/WeKnora)** `⭐ 39.8k · Go` — Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.
@@ -212,7 +238,15 @@ _General-purpose personal assistants you run yourself._
 - **[JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)** `⭐ 128.3k · Go` — why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.
 - **[CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio)** `⭐ 54.7k · TypeScript` — Your AI workspace for models, agents, and productivity.
 - **[HKUDS/nanobot](https://github.com/HKUDS/nanobot)** `⭐ 50.9k · Python` — Your lightweight open-source personal agent.
+- **[zhayujie/CowAgent](https://github.com/zhayujie/CowAgent)** `⭐ 48.5k · Python` — Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.
+- **[agentscope-ai/QwenPaw](https://github.com/agentscope-ai/QwenPaw)** `⭐ 38.7k · Python` — Your Personal AI Assistant; easy to install, deploy on your own machine or on the cloud; supports multiple chat apps with easily extensible capabilities.
+- **[iOfficeAI/AionUi](https://github.com/iOfficeAI/AionUi)** `⭐ 35k · TypeScript` — Open-source 24/7 Cowork app for OpenClaw, Hermes, Claude Code, Codex, OpenCode and 20+ more CLI Agent | Customize your assistants | Team them up｜Star if you like it!
 - **[zeroclaw-labs/zeroclaw](https://github.com/zeroclaw-labs/zeroclaw)** `⭐ 33.9k · Rust` — Fast, small, and fully autonomous AI personal assistant infrastructure, any OS, any platform — deploy anywhere, swap anything 🦀
+- **[Fosowl/agenticSeek](https://github.com/Fosowl/agenticSeek)** `⭐ 27.8k · Python` — Fully Local Manus AI. No APIs, No $200 monthly bills. Enjoy an autonomous agent that thinks, browses the web, and code for the sole cost of electricity.
+- **[different-ai/openwork](https://github.com/different-ai/openwork)** `⭐ 24.9k · TypeScript` — The open-source alternative to Claude Cowork (powered by opencode)
+- **[leon-ai/leon](https://github.com/leon-ai/leon)** `⭐ 17.8k · TypeScript` — 🧠 Leon is your open-source personal assistant.
+- **[eigent-ai/eigent](https://github.com/eigent-ai/eigent)** `⭐ 16.1k · TypeScript` — Eigent: The Open Source and Free Alternative to Claude Cowork
+- **[TencentCloud/Octop](https://github.com/TencentCloud/Octop)** `⭐ 13.8k · Python` — A smarter, self-hosted AI assistant — multi-user, multi-agent.
 - **[Orkas-AI/Orkas](https://github.com/Orkas-AI/Orkas)** `⭐ 6.5k · JavaScript` — Orkas is an open-source (MIT), local-first AI team for your desktop: a Commander turns your goal into to-dos and coordinates 16 built-in specialist agents plus Claude Code, Codex, OpenCode, OpenClaw and Hermes, with projects, scheduled automations and connectors. Free app for macOS & Windows; built-in models or your own keys.
 
 <!-- AUTOGEN:END -->
